@@ -21,7 +21,7 @@ const FAQ = [
   ],
   [
     "Mes clients doivent-ils être d'accord ?",
-    "Oui, chacun. Je demande cet accord par écrit. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
+    "Oui, chacun. Votre lettre le leur demande, et leur réponse écrite vaut accord. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
   ],
   [
     "Mes sites sont anciens, est-ce un problème ?",
@@ -191,7 +191,7 @@ export default function Ceder() {
                 <div>
                   <h3>Des sites WordPress créés ou entretenus</h3>
                   <p>
-                    J&apos;entretiens des sites WordPress pour mes clients : développement, mises à jour, sauvegardes,
+                    J&apos;entretiens deux sites WordPress pour leur propriétaire : développement, mises à jour, sauvegardes,
                     formulaires, référencement. J&apos;ai créé celui de Quai 38.
                   </p>
                 </div>

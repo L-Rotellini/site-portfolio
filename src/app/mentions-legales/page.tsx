@@ -50,8 +50,8 @@ export default function MentionsLegales() {
             <h2>Données personnelles</h2>
             <p>
               Ce site n&apos;utilise aucun cookie tiers à des fins publicitaires. Les statistiques de visite sont
-              mesurées par Vercel Web Analytics, sans cookie tiers : chaque visite est identifiée par une
-              empreinte de la requête, effacée après 24 heures.
+              mesurées par Vercel Web Analytics, sans cookie tiers : chaque visiteur est identifié par une
+              empreinte calculée à partir de la requête, et sa session est effacée après 24 heures.
             </p>
             <ul>
               <li>Aucune création de profil utilisateur</li>

@@ -70,13 +70,13 @@ export default function Accessibilite() {
                   <p>
                     Depuis le 28 juin 2025, l&apos;European Accessibility Act impose aux services de commerce en ligne
                     vers des consommateurs d&apos;être accessibles. Le texte français en dispense les microentreprises :
-                    moins de 10 salariés et moins de 2 M€ de chiffre d&apos;affaires annuel ou de total de bilan.
+                    moins de 10 personnes et au plus 2 M€ de chiffre d&apos;affaires annuel ou de total de bilan.
                   </p>
                 </div>
               </li>
             </ul>
             <p className="note">
-              Sources : directive (UE) 2019/882 ; Code de la consommation, article D412-57 ; fiche de la DGCCRF
+              Sources : directive (UE) 2019/882 ; Code de la consommation, article D412-60 ; fiche de la DGCCRF
               sur la directive Accessibilité.
             </p>
           </div>

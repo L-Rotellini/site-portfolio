@@ -126,8 +126,6 @@ export default function IA() {
                   <span className="state">MVP fonctionnel, sans démo publique.</span>
                 </div>
               </li>
-
-
             </ul>
           </div>
         </section>
@@ -179,8 +177,8 @@ export default function IA() {
                 <h3>Aujourd&apos;hui</h3>
                 <div>
                   <p>
-                    Webmaster à l&apos;IÉSEG depuis 2024, où je développe en front-end et en PHP, et freelance pour Decathlon depuis 2023 et Damart
-                    depuis 2020. Je construis mes produits IA à côté.
+                    Webmaster à l&apos;IÉSEG depuis 2024, où je développe en front-end et en PHP, et freelance pour
+                    Decathlon depuis 2023 et Damart depuis 2020. Je construis mes produits IA à côté.
                   </p>
                 </div>
               </li>

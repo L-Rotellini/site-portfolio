@@ -155,7 +155,7 @@ export default function Accueil() {
                   </p>
                 </div>
                 <div className="page__go">
-                  <span className="state">Livré pour Damart Belgique en avril 2026.</span>
+                  <span className="state">Livré pour Damart Belgique en 2026.</span>
                 </div>
               </li>
 

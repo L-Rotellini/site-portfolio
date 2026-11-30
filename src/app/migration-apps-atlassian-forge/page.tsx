@@ -144,8 +144,8 @@ export default async function MigrationForge() {
                 <div>
                   <p>
                     Dans l&apos;administration de votre site Atlassian, la page des applications connectées signale
-                    celles qui reposent encore sur Connect. Une app construite avant 2021, quand Forge était encore en bêta, y repose
-                    très probablement.
+                    celles qui reposent encore sur Connect. Une app construite avant février 2021, date de la sortie de bêta de Forge,
+                    y repose très probablement.
                   </p>
                 </div>
               </li>
@@ -264,7 +264,7 @@ export default async function MigrationForge() {
                 <h3>D&apos;où je parle</h3>
                 <div>
                   <p>
-                    Développeur web depuis 2017. Des marques me confient leurs pages depuis des années :
+                    Développeur web indépendant depuis 2017. Des marques me confient leurs pages depuis des années :
                     Damart depuis 2020, Decathlon depuis 2023.
                   </p>
                 </div>
