@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 // Prototype : docs/refonte/prototype/IA.html
 export const metadata = pageMetadata({
   path: "/ia",
-  title: "Louis Rotellini · AI Product Engineer près de Lille",
+  title: "Louis Rotellini · AI Product Engineer à Lille",
   description:
     "Je conçois et mets en production des outils IA pour des usages métier concrets. DocTap en production, RelancIA et Horizon.",
 });
@@ -38,7 +38,7 @@ export default function IA() {
                 AI Product Engineer. <a href="#produits">Voir mes produits</a>.
               </p>
             </div>
-            <Card role="AI Product Engineer, près de Lille" cta="Me contacter" />
+            <Card role="AI Product Engineer, à Lille" cta="Me contacter" />
           </div>
         </div>
 

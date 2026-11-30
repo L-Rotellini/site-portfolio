@@ -44,7 +44,7 @@ export default function Maintenance() {
               </p>
             </div>
             <Card
-              role="Développeur web indépendant depuis 2017, près de Lille"
+              role="Développeur web indépendant depuis 2017, à Lille"
               cta="M'écrire un mail"
             />
           </div>

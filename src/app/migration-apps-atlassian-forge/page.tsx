@@ -103,7 +103,7 @@ export default async function MigrationForge() {
                 forfait.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, près de Lille" cta="M'écrire un mail" />
+            <Card role="Développeur full-stack freelance, à Lille" cta="M'écrire un mail" />
           </div>
         </div>
 
