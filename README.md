@@ -62,7 +62,7 @@ Puis ouvre http://localhost:3000 dans ton navigateur 🚀
 | `/migration-apps-atlassian-forge` | `Migration-Forge.html` |
 | `/mentions-legales` | `Mentions-legales.html` |
 
-`/en` et ses sous-pages redirigent (307) vers leur équivalent français. Le téléphone n'apparaît en clair que sur `/mentions-legales`.
+`/en` et ses sous-pages redirigent (307) vers leur équivalent français. Le téléphone n'apparaît que sur `/mentions-legales` (obligation légale) ; `/maintenance-site-wordpress` propose à la place un bouton « Demander à être rappelé » qui ouvre un mail.
 
 ---
 

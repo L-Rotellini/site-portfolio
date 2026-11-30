@@ -1,6 +1,5 @@
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import PhoneButton from "@/components/PhoneButton";
 import { pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Maintenance.html
@@ -16,6 +15,10 @@ export const metadata = pageMetadata({
 
 const MAILTO =
   "mailto:louis.rotellini@gmail.com?subject=Maintenance%20de%20notre%20site%20WordPress&body=Bonjour%20Louis%2C%0A%0AAdresse%20de%20notre%20site%20%3A%0ANotre%20prestataire%20actuel%20%3A%0A%0AMerci%2C";
+
+// Le numéro n'apparaît pas sur la page : le visiteur laisse le sien par mail et Louis rappelle.
+const RAPPEL =
+  "mailto:louis.rotellini@gmail.com?subject=Demande%20de%20rappel%20%3A%20maintenance%20de%20notre%20site&body=Bonjour%20Louis%2C%0A%0APouvez-vous%20me%20rappeler%20%3F%0A%0AMon%20num%C3%A9ro%20%3A%0AQuand%20me%20joindre%20%3A%0AAdresse%20de%20notre%20site%20%3A%0A%0AMerci%2C";
 
 export default function Maintenance() {
   return (
@@ -358,12 +361,14 @@ export default function Maintenance() {
         <section className="contact" id="contact" aria-labelledby="t-contact">
           <div className="wrap">
             <h2 id="t-contact">Parlons de votre site.</h2>
-            <p>Un mail ou un appel suffit.</p>
+            <p>Un mail suffit, ou je vous rappelle.</p>
             <a className="bigmail" href={MAILTO}>
               louis.rotellini@gmail.com
             </a>
             <p className="contact__alt">
-              <PhoneButton />
+              <a className="btn btn--ghost" href={RAPPEL}>
+                Demander à être rappelé
+              </a>
             </p>
           </div>
         </section>

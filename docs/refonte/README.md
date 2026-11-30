@@ -24,7 +24,7 @@ Le `<title>` de chaque page reprend celui du prototype, « louisrotellini.fr » 
 - **Le site est en francais seulement.** `/en` et ses sous-pages disparaissent et redirigent vers leur equivalent francais par une redirection **temporaire** (`permanent: false`), pour rester reversible. Le dictionnaire `en.ts`, les `hreflang` et les alternates du sitemap partent.
 - **Liens entre pages : ceux du prototype, rien de plus.** `Accueil.html` devient `/`, `IA.html` devient `/ia`, `Mentions-legales.html` devient `/mentions-legales`. Les `href="#"` de la marque en en-tete pointent vers la page elle-meme sur Maintenance et Ceder (ces deux pages ne menent pas a l'accueil par l'en-tete), vers `/` ailleurs. L'accueil ne lie ni `/maintenance-site-wordpress` ni `/ceder-sa-clientele-web` ni `/accessibilite`.
 - **Les `noindex` du prototype ne sont pas repris.** Les six pages sont indexables et entrent dans `sitemap.ts`.
-- **Telephone.** Il n'apparait en clair dans le HTML servi que sur `/mentions-legales` (obligation legale). Sur `/maintenance-site-wordpress`, le bouton « Afficher mon numero de telephone » du prototype devient un composant client : le numero n'est ni dans le HTML initial ni en clair dans le bundle (meme principe d'assemblage que le script du prototype), le lien `tel:` recoit le focus apres le clic.
+- **Telephone.** Il n'apparait en clair dans le HTML servi que sur `/mentions-legales` (obligation legale). Sur `/maintenance-site-wordpress`, le bouton « Afficher mon numero de telephone » du prototype est remplace (30/11/2026, demande de Louis) par un bouton « Demander a etre rappele » qui ouvre un mail : le numero n'est plus du tout sur cette page.
 - **Pas de demo sur `/ia`.** La demo « gate d'eval » et sa route `/api/gate` ont ete retirees le 16/11/2026 : le site n'appelle plus aucune API et n'a plus de cle a tenir.
 - **Mentions legales.** Le texte du prototype fait foi.
 - **Images.** `prod/…` dans le prototype correspond a `public/…` du depot (memes fichiers). Les captures de `docs/refonte/prototype/travaux/` vont dans `public/travaux/`. Toutes passent par `next/image` avec largeur, hauteur et `alt` du prototype.
@@ -44,7 +44,7 @@ Le `<title>` de chaque page reprend celui du prototype, « louisrotellini.fr » 
 1. **Texte** : un script extrait le texte visible du `<main>` de chaque page du prototype et de la page rendue, et les compare ; la PR montre zero ecart.
 2. **Captures** Playwright de chaque page a 390 et 1280 px, a cote de la capture du fichier du prototype au meme format.
 3. **Liens** : chaque lien externe du prototype est present avec la meme adresse ; chaque lien interne repond 200.
-4. **Telephone** : `curl` de `/`, `/ia`, `/accessibilite`, `/ceder-sa-clientele-web` et `/maintenance-site-wordpress` ne contient aucune suite de chiffres du numero ; un test Playwright clique le bouton et lit le lien `tel:`.
+4. **Telephone** : `curl` de `/`, `/ia`, `/accessibilite`, `/ceder-sa-clientele-web` et `/maintenance-site-wordpress` ne contient aucune suite de chiffres du numero.
 5. **Redirections** : `/en` et `/en/mentions-legales` repondent 307 vers `/` et `/mentions-legales`.
 6. Apres la mise en production : les six adresses repondent 200 sur https://louisrotellini.fr.
 
