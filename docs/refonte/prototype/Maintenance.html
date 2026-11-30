@@ -164,16 +164,9 @@
   <section class="contact" id="contact" aria-labelledby="t-contact">
     <div class="wrap">
       <h2 id="t-contact">Parlons de votre site.</h2>
-      <p>Un mail ou un appel suffit.</p>
+      <p>Un mail suffit, ou je vous rappelle.</p>
       <a class="bigmail" href="mailto:louis.rotellini@gmail.com?subject=Maintenance%20de%20notre%20site%20WordPress&amp;body=Bonjour%20Louis%2C%0A%0AAdresse%20de%20notre%20site%20%3A%0ANotre%20prestataire%20actuel%20%3A%0A%0AMerci%2C">louis.rotellini@gmail.com</a>
-      <p class="contact__alt"><button type="button" class="btn btn--ghost" id="tel-btn">Afficher mon numéro de téléphone</button></p>
-      <script>
-      document.getElementById('tel-btn').addEventListener('click',function(){
-        var d=['27','27','67','51','60'].reverse().map(function(x){return x.split('').reverse().join('');});
-        var a=document.createElement('a');a.className='bigtel';a.href='tel:+33'+d.join('').slice(1);a.textContent=d.join(' ');
-        this.parentNode.replaceChild(a,this);a.focus();
-      });
-      </script>
+      <p class="contact__alt"><a class="btn btn--ghost" href="mailto:louis.rotellini@gmail.com?subject=Demande%20de%20rappel%20%3A%20maintenance%20de%20notre%20site&amp;body=Bonjour%20Louis%2C%0A%0APouvez-vous%20me%20rappeler%20%3F%0A%0AMon%20num%C3%A9ro%20%3A%0AQuand%20me%20joindre%20%3A%0AAdresse%20de%20notre%20site%20%3A%0A%0AMerci%2C">Demander à être rappelé</a></p>
     </div>
   </section>
 

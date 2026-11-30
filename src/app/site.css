@@ -156,7 +156,6 @@ section.alt{background:var(--wash)}
 
 .card .tel{display:block;margin-top:6px;color:var(--ink);font-size:1rem}
 .contact ul{margin:18px 0 0;padding-left:1.1em;color:var(--soft);font-size:1.0625rem}
-.contact .bigtel{display:block;margin-top:14px;font-weight:600;font-size:clamp(1.25rem,2.6vw,2rem)}
 
 .legal h2{font-size:1.5rem;margin:40px 0 10px;max-width:none}
 .legal p,.legal li{color:var(--soft);font-size:1.0625rem;max-width:62ch}
@@ -190,7 +189,7 @@ section.alt{background:var(--wash)}
 /* Mentions légales : taille du h1 posée en style en ligne dans le prototype. */
 .legal h1{font-size:clamp(2.25rem,5vw,4rem)}
 
-/* Le bouton du téléphone : un <button> hérite sinon de la police système. */
+/* Un <button> hérite sinon de la police système. */
 button{font-family:inherit}
 .btn{cursor:pointer}
 
