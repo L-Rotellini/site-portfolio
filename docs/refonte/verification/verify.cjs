@@ -98,25 +98,21 @@ async function extract(page) {
     report.internal[h] = res.status;
   }
 
-  // Téléphone : clic, lien tel:, focus.
+  // Téléphone : aucun lien tel: sur la page ; le bouton de rappel ouvre un mail.
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await ctx.newPage();
     await page.goto(SITE + '/maintenance-site-wordpress', { waitUntil: 'networkidle' });
-    const before = await page.locator('a[href^="tel:"]').count();
-    await page.getByRole('button', { name: 'Afficher mon numéro de téléphone' }).click();
-    const tel = page.locator('a[href^="tel:"]');
+    const rappel = page.getByRole('link', { name: 'Demander à être rappelé' });
     report.phone = {
-      liensTelAvantClic: before,
-      href: await tel.getAttribute('href'),
-      texte: await tel.textContent(),
-      focusSurLeLien: await page.evaluate(() => document.activeElement?.getAttribute('href')),
+      liensTel: await page.locator('a[href^="tel:"]').count(),
+      rappelHref: await rappel.getAttribute('href'),
     };
-    await page.locator('#contact').screenshot({ path: `${OUT}/telephone-apres-clic.png` });
+    await page.locator('#contact').screenshot({ path: `${OUT}/contact-rappel.png` });
     await ctx.close();
   }
 
-  // Clavier : lien d'évitement, focus visible, <details>, bouton du téléphone au clavier.
+  // Clavier : lien d'évitement, focus visible, <details>, bouton de rappel au clavier.
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await ctx.newPage();
@@ -133,9 +129,8 @@ async function extract(page) {
     await page.locator('summary').first().screenshot({ path: `${OUT}/clavier-faq.png` });
     report.keyboard.cession = { skip, hashApresEntree: hash, summaryOutline, detailsOuvertAuClavier: open };
     await page.goto(SITE + '/maintenance-site-wordpress', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Afficher mon numéro de téléphone' }).focus();
-    await page.keyboard.press('Enter');
-    report.keyboard.telephone = await page.evaluate(() => ({ focus: document.activeElement.getAttribute('href'), outline: getComputedStyle(document.activeElement).outlineStyle }));
+    await page.getByRole('link', { name: 'Demander à être rappelé' }).focus();
+    report.keyboard.rappel = await page.evaluate(() => ({ focus: document.activeElement.getAttribute('href'), outline: getComputedStyle(document.activeElement).outlineStyle }));
     await ctx.close();
   }
 
