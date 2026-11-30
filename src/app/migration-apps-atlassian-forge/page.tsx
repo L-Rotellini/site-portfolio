@@ -48,7 +48,7 @@ const serviceLd = {
       name: "Louis Rotellini",
       jobTitle: "Développeur web indépendant",
       url: SITE_URL,
-      address: { "@type": "PostalAddress", addressLocality: "Lille", addressCountry: "FR" },
+      address: { "@type": "PostalAddress", addressLocality: "Camphin-en-Carembault", addressCountry: "FR" },
     },
   ],
 };
@@ -103,7 +103,7 @@ export default async function MigrationForge() {
                 forfait.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="M'écrire un mail" />
+            <Card role="Développeur full-stack freelance, près de Lille" cta="M'écrire un mail" />
           </div>
         </div>
 
@@ -121,7 +121,7 @@ export default async function MigrationForge() {
             <p className="intro">Et la date du 31 janvier 2027 n&apos;est pas la fin de l&apos;histoire.</p>
             <ul className="rows">
               <li className="row">
-                <h3>Depuis le 31 mars 2026</h3>
+                <h3>Depuis mars 2026</h3>
                 <div>
                   <p>
                     Une app sur mesure qui n&apos;a pas commencé sa migration ne peut plus recevoir de mise à jour
@@ -144,8 +144,8 @@ export default async function MigrationForge() {
                 <div>
                   <p>
                     Dans l&apos;administration de votre site Atlassian, la page des applications connectées signale
-                    celles qui reposent encore sur Connect. Une app construite il y a plus de cinq ans y repose très
-                    probablement.
+                    celles qui reposent encore sur Connect. Une app construite avant 2021, quand Forge était encore en bêta, y repose
+                    très probablement.
                   </p>
                 </div>
               </li>
@@ -264,7 +264,7 @@ export default async function MigrationForge() {
                 <h3>D&apos;où je parle</h3>
                 <div>
                   <p>
-                    Développeur web indépendant depuis 2017. Des marques me confient leurs pages depuis des années :
+                    Développeur web depuis 2017. Des marques me confient leurs pages depuis des années :
                     Damart depuis 2020, Decathlon depuis 2023.
                   </p>
                 </div>

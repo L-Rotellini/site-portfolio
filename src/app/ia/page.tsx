@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/site";
 // Prototype : docs/refonte/prototype/IA.html
 export const metadata = pageMetadata({
   path: "/ia",
-  title: "Louis Rotellini · AI Product Engineer à Lille",
+  title: "Louis Rotellini · AI Product Engineer près de Lille",
   description:
-    "Je conçois et mets en production des outils IA pour des usages métier concrets. DocTap en production, RelancIA, Horizon et un moteur de scoring.",
+    "Je conçois et mets en production des outils IA pour des usages métier concrets. DocTap en production, RelancIA et Horizon.",
 });
 
 export default function IA() {
@@ -38,7 +38,7 @@ export default function IA() {
                 AI Product Engineer. <a href="#produits">Voir mes produits</a>.
               </p>
             </div>
-            <Card role="AI Product Engineer, à Lille" cta="Me contacter" />
+            <Card role="AI Product Engineer, près de Lille" cta="Me contacter" />
           </div>
         </div>
 
@@ -54,7 +54,7 @@ export default function IA() {
           <div className="wrap">
             <h2 id="t-prod">Ce que j&apos;ai construit.</h2>
             <p className="intro">
-              Quatre produits : un en production publique, un prototype en ligne, deux projets privés.
+              Trois produits : un en production publique, un prototype en ligne, un projet privé.
             </p>
 
             <ul className="pages">
@@ -127,22 +127,6 @@ export default function IA() {
                 </div>
               </li>
 
-              <li className="page">
-                <Shot
-                  src="/projects/assistant-tri-offres-desktop.jpg"
-                  alt="Moteur de scoring : grille d'évaluation"
-                />
-                <div>
-                  <h3>Moteur de scoring</h3>
-                  <p>
-                    Un modèle de langage nuance par défaut et évite de trancher. Ce moteur lui impose des règles
-                    fermes et éliminatoires, itérées jusqu&apos;à ce que le classement corresponde au jugement attendu.
-                  </p>
-                </div>
-                <div className="page__go">
-                  <span className="state">Projet privé de recherche.</span>
-                </div>
-              </li>
 
             </ul>
           </div>
@@ -195,7 +179,7 @@ export default function IA() {
                 <h3>Aujourd&apos;hui</h3>
                 <div>
                   <p>
-                    Développeur Front-end à l&apos;IÉSEG depuis 2024, et freelance pour Decathlon depuis 2023 et Damart
+                    Webmaster à l&apos;IÉSEG depuis 2024, où je développe en front-end et en PHP, et freelance pour Decathlon depuis 2023 et Damart
                     depuis 2020. Je construis mes produits IA à côté.
                   </p>
                 </div>

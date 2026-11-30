@@ -44,7 +44,7 @@ export default function Maintenance() {
               </p>
             </div>
             <Card
-              role="Développeur web indépendant depuis 2017, à Lille"
+              role="Développeur web depuis 2017, près de Lille"
               cta="M'écrire un mail"
             />
           </div>
@@ -185,7 +185,7 @@ export default function Maintenance() {
           <div className="wrap">
             <h2 id="t-qui">Mes références.</h2>
             <p className="intro">
-              Développeur web indépendant depuis 2017, je mets en ligne
+              Développeur web depuis 2017, je mets en ligne
               régulièrement des pages à partir des textes que mes clients
               m&apos;envoient.
             </p>
@@ -196,8 +196,8 @@ export default function Maintenance() {
                   <h3>Deux extensions WordPress publiées</h3>
                   <p>
                     Je publie deux extensions sur l&apos;annuaire officiel de
-                    WordPress, sous la marque Antwork. Leur code est public et
-                    relu par WordPress.org.
+                    WordPress, sous la marque Antwork. Leur code est public et a
+                    été relu par WordPress.org avant publication.
                   </p>
                 </div>
                 <div className="page__go">
@@ -266,10 +266,11 @@ export default function Maintenance() {
               <li className="page">
                 <ShotGroup name="wordpress" />
                 <div>
-                  <h3>Des sites WordPress entretenus aujourd&apos;hui</h3>
+                  <h3>Des sites WordPress créés ou entretenus</h3>
                   <p>
-                    Je maintiens des sites WordPress pour mes clients : mises à
-                    jour, sauvegardes, formulaires.
+                    J&apos;entretiens des sites WordPress pour mes clients :
+                    mises à jour, sauvegardes, formulaires. J&apos;ai créé
+                    celui de Quai 38.
                   </p>
                 </div>
                 <div className="page__go">
@@ -336,10 +337,9 @@ export default function Maintenance() {
                 <h3>Être trouvé sur ChatGPT ou Gemini</h3>
                 <div>
                   <p>
-                    Certaines personnes posent désormais leurs questions à ces
-                    assistants plutôt que de chercher sur Google. Je peux
-                    présenter votre site de façon à ce qu&apos;ils le lisent
-                    bien et reprennent vos informations dans leurs réponses.
+                    Vos visiteurs peuvent leur poser leurs questions. Je peux
+                    présenter votre site de façon à ce que ces assistants le
+                    lisent bien et puissent reprendre vos informations.
                   </p>
                 </div>
               </li>

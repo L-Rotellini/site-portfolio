@@ -9,7 +9,6 @@ const LOGOS = {
   promod: { alt: "Promod", w: 2009.17 },
   "credit-mutuel": { alt: "Crédit Mutuel", w: 2101.79 },
   "la-foir-fouille": { alt: "La Foir'Fouille", w: 981.42 },
-  "tape-a-loeil": { alt: "Tape à l'Œil", w: 551.51 },
   "disneyland-paris": { alt: "Disneyland Paris", w: 1062.15 },
 } as const;
 
@@ -36,7 +35,6 @@ const SHOTS = {
   "/projects/doctap-desktop.jpg": [3142, 2384],
   "/projects/relancia-desktop.jpg": [2694, 2384],
   "/projects/horizon-desktop.jpg": [2418, 1792],
-  "/projects/assistant-tri-offres-desktop.jpg": [2616, 1661],
 } as const;
 
 // Largeur affichée de l'image, d'après site.css (.page, .wrap, .page__shot avec sa bordure de 1px) :

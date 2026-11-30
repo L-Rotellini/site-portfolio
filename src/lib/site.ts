@@ -30,8 +30,6 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: "@louisrotellini",
-      creator: "@louisrotellini",
       title,
       description,
     },
