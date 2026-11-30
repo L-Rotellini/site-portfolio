@@ -47,7 +47,7 @@ export default function Accessibilite() {
                 Je commence par l&apos;audit.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, près de Lille" cta="Envoyer mon audit" />
+            <Card role="Développeur full-stack freelance, à Lille" cta="Envoyer mon audit" />
           </div>
         </div>
 

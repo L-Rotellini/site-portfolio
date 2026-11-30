@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/site";
 // Prototype : docs/refonte/prototype/Accueil.html
 export const metadata = pageMetadata({
   path: "/",
-  title: "Louis Rotellini · développeur full-stack freelance près de Lille",
+  title: "Louis Rotellini · développeur full-stack freelance à Lille",
   description:
-    "Développeur full-stack freelance près de Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
+    "Développeur full-stack freelance à Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
 });
 
 export default function Accueil() {
@@ -36,7 +36,7 @@ export default function Accueil() {
                 <a href="#pages">Voir mes réalisations</a>.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, près de Lille" cta="Me contacter" />
+            <Card role="Développeur full-stack freelance, à Lille" cta="Me contacter" />
           </div>
         </div>
 

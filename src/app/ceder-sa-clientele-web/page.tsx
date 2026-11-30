@@ -59,7 +59,7 @@ export default function Ceder() {
                 et vous êtes payé pour la clientèle que vous avez construite.
               </p>
             </div>
-            <Card role="Développeur web, près de Lille" cta="Parler de ma cession" />
+            <Card role="Développeur web, à Lille" cta="Parler de ma cession" />
           </div>
         </div>
 
