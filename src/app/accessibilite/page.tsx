@@ -47,7 +47,7 @@ export default function Accessibilite() {
                 Je commence par l&apos;audit.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="Envoyer mon audit" />
+            <Card role="Développeur full-stack freelance, près de Lille" cta="Envoyer mon audit" />
           </div>
         </div>
 
@@ -61,8 +61,8 @@ export default function Accessibilite() {
 
         <section id="loi" aria-labelledby="t-loi">
           <div className="wrap">
-            <h2 id="t-loi">Ce que dit la loi, et ce qui se passe déjà.</h2>
-            <p className="intro">L&apos;obligation est en vigueur, et déjà contrôlée.</p>
+            <h2 id="t-loi">Ce que dit la loi.</h2>
+            <p className="intro">L&apos;obligation est en vigueur.</p>
             <ul className="rows">
               <li className="row">
                 <h3>L&apos;obligation</h3>
@@ -70,34 +70,14 @@ export default function Accessibilite() {
                   <p>
                     Depuis le 28 juin 2025, l&apos;European Accessibility Act impose aux services de commerce en ligne
                     vers des consommateurs d&apos;être accessibles. Le texte français en dispense les microentreprises :
-                    moins de 10 personnes et au plus 2 M€ de chiffre d&apos;affaires ou de bilan.
-                  </p>
-                </div>
-              </li>
-              <li className="row">
-                <h3>Les contrôles</h3>
-                <div>
-                  <p>
-                    La DGCCRF contrôle des sites marchands depuis le début de 2026. Premier bilan présenté le 4
-                    septembre 2026 : des manquements sur la moitié au moins des sites déjà contrôlés. Les résultats
-                    définitifs sont attendus début 2027.
-                  </p>
-                </div>
-              </li>
-              <li className="row">
-                <h3>La justice</h3>
-                <div>
-                  <p>
-                    Le 4 juin 2026, le tribunal judiciaire de Caen a ordonné à une enseigne de la grande distribution de
-                    rendre son site et son application accessibles sous six mois, sous astreinte de 500 € par jour de
-                    retard. Un taux de conformité de 71 % a été jugé insuffisant.
+                    moins de 10 personnes et au plus 2 M€ de chiffre d&apos;affaires annuel ou de total de bilan.
                   </p>
                 </div>
               </li>
             </ul>
             <p className="note">
-              Sources : directive (UE) 2019/882 ; bilan de la DGCCRF présenté à la Conférence nationale du handicap, 4
-              septembre 2026 ; TJ Caen, référé, 4 juin 2026.
+              Sources : directive (UE) 2019/882 ; Code de la consommation, article D412-60 ; fiche de la DGCCRF
+              sur la directive Accessibilité.
             </p>
           </div>
         </section>
@@ -177,7 +157,7 @@ export default function Accessibilite() {
                 <h3>D&apos;où je parle</h3>
                 <div>
                   <p>
-                    Je développe pour Damart depuis 2020 et je produis les landing pages de Decathlon depuis 2023. Les
+                    Je développe pour Damart depuis 2020 et j&apos;intègre les landing pages de Decathlon depuis 2023. Les
                     gabarits, les formulaires et les composants sont mon quotidien.
                   </p>
                 </div>

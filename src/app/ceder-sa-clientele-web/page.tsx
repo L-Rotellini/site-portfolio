@@ -21,7 +21,7 @@ const FAQ = [
   ],
   [
     "Mes clients doivent-ils être d'accord ?",
-    "Oui, chacun, par écrit. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
+    "Oui, chacun. Votre lettre le leur demande, et leur réponse écrite vaut accord. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
   ],
   [
     "Mes sites sont anciens, est-ce un problème ?",
@@ -59,7 +59,7 @@ export default function Ceder() {
                 et vous êtes payé pour la clientèle que vous avez construite.
               </p>
             </div>
-            <Card role="Développeur web, à Lille" cta="Parler de ma cession" />
+            <Card role="Développeur web, près de Lille" cta="Parler de ma cession" />
           </div>
         </div>
 
@@ -189,10 +189,10 @@ export default function Ceder() {
               <li className="page">
                 <ShotGroup name="wordpress" />
                 <div>
-                  <h3>Des sites WordPress entretenus aujourd&apos;hui</h3>
+                  <h3>Des sites WordPress créés ou entretenus</h3>
                   <p>
-                    Je maintiens des sites WordPress pour mes clients : développement, mises à jour, sauvegardes,
-                    formulaires, référencement.
+                    J&apos;entretiens deux sites WordPress pour leur propriétaire : développement, mises à jour, sauvegardes,
+                    formulaires, référencement. J&apos;ai créé celui de Quai 38.
                   </p>
                 </div>
                 <div className="page__go">

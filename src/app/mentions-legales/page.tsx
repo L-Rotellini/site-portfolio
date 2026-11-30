@@ -31,7 +31,7 @@ export default function MentionsLegales() {
             <p>Louis Rotellini, entrepreneur individuel (EI).</p>
             <ul>
               <li>SIREN : 800 503 476</li>
-              <li>Adresse : 30 rue du Maréchal Foch, 59000 Lille</li>
+              <li>Adresse : 30 rue du Maréchal Foch, 59133 Camphin-en-Carembault</li>
               <li>Téléphone : 06 15 76 72 72</li>
               <li>Directeur de la publication : Louis Rotellini</li>
               <li>
@@ -39,7 +39,9 @@ export default function MentionsLegales() {
               </li>
             </ul>
             <h2>Hébergeur</h2>
-            <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060.</p>
+            <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Contact :{" "}
+              <a href="https://vercel.com/contact">vercel.com/contact</a>.
+            </p>
             <h2>Propriété intellectuelle</h2>
             <p>
               L&apos;ensemble des contenus présents sur ce site (textes, code, images, structure) est protégé par le
@@ -48,7 +50,8 @@ export default function MentionsLegales() {
             <h2>Données personnelles</h2>
             <p>
               Ce site n&apos;utilise aucun cookie tiers à des fins publicitaires. Les statistiques de visite sont
-              mesurées par Vercel Web Analytics, sans cookie.
+              mesurées par Vercel Web Analytics, sans cookie tiers : chaque visiteur est identifié par une
+              empreinte calculée à partir de la requête, et sa session est effacée après 24 heures.
             </p>
             <ul>
               <li>Aucune création de profil utilisateur</li>

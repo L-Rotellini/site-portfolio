@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/site";
 // Prototype : docs/refonte/prototype/Accueil.html
 export const metadata = pageMetadata({
   path: "/",
-  title: "Louis Rotellini · développeur full-stack freelance à Lille",
+  title: "Louis Rotellini · développeur full-stack freelance près de Lille",
   description:
-    "Développeur full-stack freelance à Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
+    "Développeur full-stack freelance près de Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
 });
 
 export default function Accueil() {
@@ -36,7 +36,7 @@ export default function Accueil() {
                 <a href="#pages">Voir mes réalisations</a>.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="Me contacter" />
+            <Card role="Développeur full-stack freelance, près de Lille" cta="Me contacter" />
           </div>
         </div>
 
@@ -150,20 +150,23 @@ export default function Accueil() {
                   <Logo name="damart" className="page__logo" />
                   <h3>Un guide des tailles lisible sur téléphone</h3>
                   <p>
-                    Sept tableaux de tailles repris pour qu&apos;ils tiennent sur un petit écran, en français et en
+                    Des tableaux de tailles repris pour qu&apos;ils tiennent sur un petit écran, en français et en
                     néerlandais.
                   </p>
                 </div>
                 <div className="page__go">
-                  <span className="state">Visible depuis les fiches produit de damart.be.</span>
+                  <span className="state">Livré pour Damart Belgique en 2026.</span>
                 </div>
               </li>
 
               <li className="page">
                 <ShotGroup name="wordpress" />
                 <div>
-                  <h3>Trois sites WordPress que je maintiens</h3>
-                  <p>Je les entretiens pour leurs propriétaires : mises à jour, sauvegardes, formulaires.</p>
+                  <h3>Trois sites WordPress, créés ou entretenus</h3>
+                  <p>
+                    J&apos;entretiens Les Petites Expériences et Les Petites Jambes pour leur propriétaire : mises à
+                    jour, sauvegardes, formulaires. J&apos;ai créé le site de Quai 38.
+                  </p>
                 </div>
                 <div className="page__go">
                   <a className="open" rel="nofollow" href="https://quai38-lille.fr/">
@@ -187,7 +190,7 @@ export default function Accueil() {
                   <h3>Une application web en production</h3>
                   <p>
                     DocTap transforme des photos de documents en PDF propres, sur mobile. Je l&apos;ai conçue et mise en
-                    production seul : Next.js, TypeScript, PDF assemblé sur le téléphone.
+                    production seul : Next.js, TypeScript, PDF assemblé sur le téléphone en mode Photos.
                   </p>
                 </div>
                 <div className="page__go">
@@ -219,14 +222,13 @@ export default function Accueil() {
             <div className="others">
               <p>
                 Entre 2017 et 2021, des missions freelance d&apos;intégration front-end, en équipe : Blancheporte,
-                Promod, Crédit Mutuel, La Foir&apos;Fouille, Tape à l&apos;Œil. De 2021 à 2024, Disneyland Paris.
+                Promod, Crédit Mutuel et La Foir&apos;Fouille. De 2021 à 2024, Disneyland Paris.
               </p>
               <div className="others__row">
                 <Logo name="blancheporte" />
                 <Logo name="promod" />
                 <Logo name="credit-mutuel" />
                 <Logo name="la-foir-fouille" className="tall" />
-                <Logo name="tape-a-loeil" className="tall" />
                 <Logo name="disneyland-paris" className="tall" />
               </div>
             </div>

@@ -44,7 +44,7 @@ const personLd = {
   email: `mailto:${EMAIL}`,
   image: `${SITE_URL}/louis-rotellini.jpg`,
   sameAs: [GITHUB_URL, LINKEDIN_URL],
-  address: { "@type": "PostalAddress", addressLocality: "Lille", addressCountry: "FR" },
+  address: { "@type": "PostalAddress", addressLocality: "Camphin-en-Carembault", addressCountry: "FR" },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
