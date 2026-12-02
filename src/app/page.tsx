@@ -1,7 +1,8 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup, TextShot } from "@/components/media";
-import { pageMetadata } from "@/lib/site";
+import { EMAIL, PERSON_ID, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Accueil.html
 export const metadata = pageMetadata({
@@ -11,9 +12,41 @@ export const metadata = pageMetadata({
     "Développeur full-stack freelance à Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
 });
 
-export default function Accueil() {
+// Page de profil : le métier et Lille de la carte, le portrait, le courriel du bouton de contact.
+const profileLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profil`,
+      url: `${SITE_URL}/`,
+      inLanguage: "fr",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: "Louis Rotellini",
+      jobTitle: "Développeur full-stack freelance",
+      url: `${SITE_URL}/`,
+      email: `mailto:${EMAIL}`,
+      image: `${SITE_URL}/louis-rotellini.jpg`,
+      workLocation: {
+        "@type": "Place",
+        name: "Lille",
+        address: { "@type": "PostalAddress", addressLocality: "Lille", addressCountry: "FR" },
+      },
+    },
+  ],
+};
+
+export default async function Accueil() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <>
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLd(profileLd) }} />
       <Header brandHref="/" brandLabel="Louis Rotellini, accueil">
         <a className="hide-s" href="#pages">
           Réalisations

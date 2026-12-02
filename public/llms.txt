@@ -1,0 +1,17 @@
+# Louis Rotellini
+
+> Louis Rotellini, développeur full-stack freelance à Lille. Il développe des pages, des sites et des applications web, de la conception à la mise en ligne : pour Damart depuis 2020, pour Decathlon depuis 2023, et pour ses propres produits. Il reprend aussi la clientèle des prestataires web qui arrêtent leur activité. Contact : louis.rotellini@gmail.com.
+
+Site en français.
+
+## Pages
+
+- [Accueil](https://www.louisrotellini.fr/): réalisations et façon de travailler, du premier brief à la mise en ligne.
+- [Céder sa clientèle web](https://www.louisrotellini.fr/ceder-sa-clientele-web): pour un prestataire web qui part à la retraite, ralentit ou change de métier ; Louis reprend ses clients et leurs sites (WordPress, Divi, Elementor), à partir d’un seul client, prix payé en deux temps, premier échange confidentiel.
+- [Outils IA](https://www.louisrotellini.fr/ia): conception et mise en production d’outils IA pour des usages métier concrets (DocTap en production, RelancIA, Horizon).
+- [Accessibilité des sites marchands](https://www.louisrotellini.fr/accessibilite): correction des gabarits d’un site marchand au forfait ; lecture d’un audit existant et chiffrage sans frais.
+- [Migration d’apps Jira et Confluence vers Forge](https://www.louisrotellini.fr/migration-apps-atlassian-forge): migration au forfait d’une app Atlassian Connect vers Forge, avec la preuve qu’elle fait toujours la même chose.
+
+## Optional
+
+- [Mentions légales](https://www.louisrotellini.fr/mentions-legales)

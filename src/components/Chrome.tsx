@@ -31,7 +31,7 @@ export function Footer({ links }: { links: { href: string; label: string }[] }) 
   return (
     <footer>
       <div className="wrap foot">
-        <span>© 2026 Louis Rotellini, entrepreneur individuel près de Lille</span>
+        <span>© 2026 Louis Rotellini, entrepreneur individuel à Lille</span>
         <nav aria-label="Pied de page">
           {links.map((l) => (
             <Link key={l.href} href={l.href}>

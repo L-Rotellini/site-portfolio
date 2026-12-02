@@ -4,9 +4,12 @@ import { pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Maintenance.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
+// Hors index et hors sitemap (2/12/2026) : la même offre est indexée sur antwork.fr/maintenance ;
+// la page reste servie pour les liens déjà envoyés.
 const PATH = "/maintenance-site-wordpress";
 
 export const metadata = pageMetadata({
+  noindex: true,
   path: PATH,
   title: "Maintenance de site WordPress · Louis Rotellini",
   description:
