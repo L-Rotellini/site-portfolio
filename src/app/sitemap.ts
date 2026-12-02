@@ -13,8 +13,13 @@ const PAGES: {
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/ia", priority: 0.8, changeFrequency: "monthly" },
   { path: "/accessibilite", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/maintenance-site-wordpress", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/ceder-sa-clientele-web", priority: 0.6, changeFrequency: "monthly" },
+  // /maintenance-site-wordpress : hors index, l'offre est sur antwork.fr/maintenance.
+  {
+    path: "/ceder-sa-clientele-web",
+    priority: 0.6,
+    changeFrequency: "monthly",
+    lastModified: new Date("2026-12-02"),
+  },
   {
     path: "/migration-apps-atlassian-forge",
     priority: 0.6,

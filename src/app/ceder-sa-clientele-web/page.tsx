@@ -1,17 +1,21 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import { pageMetadata } from "@/lib/site";
+import { PERSON_ID, SITE_URL, pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Ceder.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
 const PATH = "/ceder-sa-clientele-web";
+const PAGE_URL = `${SITE_URL}${PATH}`;
+
+const DESCRIPTION =
+  "Retraite, ralentissement ou changement de métier : vos clients gardent un interlocuteur pour leur site, et vous êtes payé pour la clientèle que vous avez construite.";
 
 export const metadata = pageMetadata({
   path: PATH,
   title: "Céder sa clientèle web · Louis Rotellini",
-  description:
-    "Retraite, ralentissement ou changement de métier : vos clients gardent un interlocuteur pour leur site, et vous êtes payé pour la clientèle que vous avez construite.",
+  description: DESCRIPTION,
 });
 
 const FAQ = [
@@ -37,9 +41,48 @@ const FAQ = [
   ],
 ];
 
-export default function Ceder() {
+// Données structurées : le service et la FAQ, tirée du même tableau que la page.
+const serviceLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Reprise de clientèle web",
+      serviceType: "Rachat de la clientèle d'un prestataire web qui arrête son activité",
+      description: DESCRIPTION,
+      url: PAGE_URL,
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: "Prestataires web indépendants qui arrêtent ou ralentissent leur activité",
+      },
+      availableLanguage: "fr",
+      provider: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      url: PAGE_URL,
+      inLanguage: "fr",
+      mainEntity: FAQ.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
+
+export default async function Ceder() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+      />
       <Header brandHref={PATH} brandLabel="Louis Rotellini">
         <a className="hide-s" href="#etapes">
           Comment se passe une reprise
