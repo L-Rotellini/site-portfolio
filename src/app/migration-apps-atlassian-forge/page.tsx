@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { Footer, Header } from "@/components/Chrome";
 import { Card } from "@/components/media";
-import { PERSON_ID, SITE_URL, pageMetadata } from "@/lib/site";
+import { PERSON_ID, SITE_URL, jsonLd, pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Migration-Forge.html
 // Page hors menu : l'accueil n'y mène pas (page d'arrivée des messages LinkedIn).
@@ -63,7 +63,7 @@ export default async function MigrationForge() {
       <script
         type="application/ld+json"
         nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceLd) }}
       />
       <Header brandHref="/" brandLabel="Louis Rotellini, accueil">
         <a className="hide-s" href="#date">

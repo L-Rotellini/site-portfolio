@@ -9,6 +9,11 @@ export const GITHUB_URL = "https://github.com/L-Rotellini";
 export const PERSON_ID = `${SITE_URL}/#louis-rotellini`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+// JSON-LD à injecter dans un <script> : « < » échappé, pour qu'aucun texte ne ferme la balise.
+export function jsonLd(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 // Métadonnées d'une page : titre du prototype, description reprise d'une phrase de la page,
 // URL canonique. L'image de partage vient du fichier opengraph-image.tsx de la route.
 export function pageMetadata({

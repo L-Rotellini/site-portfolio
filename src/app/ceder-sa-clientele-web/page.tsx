@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import { PERSON_ID, SITE_URL, pageMetadata } from "@/lib/site";
+import { PERSON_ID, SITE_URL, jsonLd, pageMetadata } from "@/lib/site";
 
 // Prototype : docs/refonte/prototype/Ceder.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
@@ -56,7 +56,11 @@ const serviceLd = {
         "@type": "BusinessAudience",
         audienceType: "Prestataires web indépendants qui arrêtent ou ralentissent leur activité",
       },
-      availableLanguage: "fr",
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: PAGE_URL,
+        availableLanguage: { "@type": "Language", name: "français", alternateName: "fr" },
+      },
       provider: { "@id": PERSON_ID },
     },
     {
@@ -81,7 +85,7 @@ export default async function Ceder() {
       <script
         type="application/ld+json"
         nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceLd) }}
       />
       <Header brandHref={PATH} brandLabel="Louis Rotellini">
         <a className="hide-s" href="#etapes">

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, jsonLd } from "@/lib/site";
 import "./site.css";
 
 // Police auto-hébergée par next/font : la CSP du middleware (font-src 'self') interdit le
@@ -35,7 +35,8 @@ export const metadata: Metadata = {
   },
 };
 
-// « À Lille » dans les textes de présentation ; seules les mentions légales donnent l'adresse légale.
+// Le site et la personne, sur chaque page. Le métier, Lille et le courriel, qui changent ou
+// manquent selon les pages, sont balisés par l'accueil seul (page.tsx).
 const personLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -51,16 +52,7 @@ const personLd = {
       "@type": "Person",
       "@id": PERSON_ID,
       name: "Louis Rotellini",
-      jobTitle: "Développeur full-stack freelance",
       url: `${SITE_URL}/`,
-      email: `mailto:${EMAIL}`,
-      image: `${SITE_URL}/louis-rotellini.jpg`,
-      sameAs: [GITHUB_URL, LINKEDIN_URL],
-      workLocation: {
-        "@type": "Place",
-        name: "Lille",
-        address: { "@type": "PostalAddress", addressLocality: "Lille", addressCountry: "FR" },
-      },
     },
   ],
 };
@@ -76,7 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script
           type="application/ld+json"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(personLd) }}
         />
         <a className="skip" href="#contenu">
           Aller au contenu
