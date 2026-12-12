@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { S } from "@/lib/source-values";
 
-export const SITE_URL = "https://www.louisrotellini.fr";
-export const EMAIL = "louis.rotellini@gmail.com";
-export const LINKEDIN_URL = "https://www.linkedin.com/in/louis-rotellini/";
-export const GITHUB_URL = "https://github.com/L-Rotellini";
+// Les faits viennent de source.json (rendu dans source-values.ts) : ne pas les écrire ici.
+export const SITE_URL = S.site.url;
+export const EMAIL = S.contact.email;
+export const LINKEDIN_URL = S.contact.linkedin;
+export const GITHUB_URL = S.contact.github;
+
+// Lien mailto vers le courriel du site, sujet et corps encodés.
+export function mailto(subject?: string, body?: string): string {
+  const q = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean);
+  return `mailto:${EMAIL}${q.length ? `?${q.join("&")}` : ""}`;
+}
 
 // Identifiants schema.org communs : la page d'une offre renvoie à la même personne que layout.tsx.
 export const PERSON_ID = `${SITE_URL}/#louis-rotellini`;

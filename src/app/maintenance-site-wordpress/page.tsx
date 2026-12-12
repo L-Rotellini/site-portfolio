@@ -1,6 +1,7 @@
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import { pageMetadata } from "@/lib/site";
+import { EMAIL, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Maintenance.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
@@ -16,12 +17,16 @@ export const metadata = pageMetadata({
     "Je reprends la maintenance et les mises à jour de votre site WordPress. Une personne, pas une plateforme : vous avez affaire à moi, du premier mail aux mises à jour.",
 });
 
-const MAILTO =
-  "mailto:louis.rotellini@gmail.com?subject=Maintenance%20de%20notre%20site%20WordPress&body=Bonjour%20Louis%2C%0A%0AAdresse%20de%20notre%20site%20%3A%0ANotre%20prestataire%20actuel%20%3A%0A%0AMerci%2C";
+const MAILTO = mailto(
+  "Maintenance de notre site WordPress",
+  "Bonjour Louis,\n\nAdresse de notre site :\nNotre prestataire actuel :\n\nMerci,",
+);
 
 // Le numéro n'apparaît pas sur la page : le visiteur laisse le sien par mail et Louis rappelle.
-const RAPPEL =
-  "mailto:louis.rotellini@gmail.com?subject=Demande%20de%20rappel%20%3A%20maintenance%20de%20notre%20site&body=Bonjour%20Louis%2C%0A%0APouvez-vous%20me%20rappeler%20%3F%0A%0AMon%20num%C3%A9ro%20%3A%0AQuand%20me%20joindre%20%3A%0AAdresse%20de%20notre%20site%20%3A%0A%0AMerci%2C";
+const RAPPEL = mailto(
+  "Demande de rappel : maintenance de notre site",
+  "Bonjour Louis,\n\nPouvez-vous me rappeler ?\n\nMon numéro :\nQuand me joindre :\nAdresse de notre site :\n\nMerci,",
+);
 
 export default function Maintenance() {
   return (
@@ -47,7 +52,7 @@ export default function Maintenance() {
               </p>
             </div>
             <Card
-              role="Développeur web indépendant depuis 2017, à Lille"
+              role={`${S.person.roles.maintenance} depuis ${S.person.freelance_since}, à ${S.person.city}`}
               cta="M'écrire un mail"
             />
           </div>
@@ -95,7 +100,7 @@ export default function Maintenance() {
                 <h3>L&apos;hébergement</h3>
                 <div>
                   <p>
-                    L&apos;espace où votre site est stocké est à votre nom.
+                    L&apos;espace où votre site est stocké est ou passe à votre nom.
                     S&apos;il est aujourd&apos;hui à celui de votre prestataire,
                     nous le passons au vôtre ensemble. Chez OVH, o2switch, Ionos
                     ou ailleurs.
@@ -106,7 +111,7 @@ export default function Maintenance() {
                 <h3>Le nom de domaine</h3>
                 <div>
                   <p>
-                    L&apos;adresse de votre site ne change pas, et elle est à
+                    L&apos;adresse de votre site ne change pas, et elle est ou passe à
                     votre nom.
                   </p>
                 </div>
@@ -188,7 +193,7 @@ export default function Maintenance() {
           <div className="wrap">
             <h2 id="t-qui">Mes références.</h2>
             <p className="intro">
-              Développeur web indépendant depuis 2017, je mets en ligne
+              Développeur web indépendant depuis {S.person.freelance_since}, je mets en ligne
               régulièrement des pages à partir des textes que mes clients
               m&apos;envoient.
             </p>
@@ -226,9 +231,11 @@ export default function Maintenance() {
                 />
                 <div>
                   <Logo name="damart" className="page__logo" />
-                  <h3>Damart, depuis 2020</h3>
+                  <h3>
+                    {S.clients.damart.name}, depuis {S.clients.damart.since_year}
+                  </h3>
                   <p>
-                    Leurs pages de campagne pour la Belgique et le Luxembourg,
+                    Ses pages de campagne pour la Belgique et le Luxembourg,
                     et des pages de service pour la France.
                   </p>
                 </div>
@@ -249,7 +256,9 @@ export default function Maintenance() {
                 />
                 <div>
                   <Logo name="decathlon" className="page__logo" />
-                  <h3>Decathlon, depuis 2023</h3>
+                  <h3>
+                    {S.clients.decathlon.name}, depuis {S.clients.decathlon.since_year}
+                  </h3>
                   <p>
                     Les pages qui présentent les offres de nombreux services.
                     J&apos;entretiens aussi plusieurs pages officielles du site,
@@ -273,7 +282,7 @@ export default function Maintenance() {
                   <p>
                     J&apos;entretiens deux sites WordPress pour leur
                     propriétaire : mises à jour, sauvegardes, formulaires. J&apos;ai créé
-                    celui de Quai 38.
+                    le site de Quai 38.
                   </p>
                 </div>
                 <div className="page__go">
@@ -341,7 +350,7 @@ export default function Maintenance() {
                 <div>
                   <p>
                     Vos clients peuvent poser leurs questions à ces assistants.
-                    Je peux présenter votre site pour qu&apos;ils le lisent bien
+                    Je peux présenter votre site pour que ces assistants le lisent bien
                     et puissent reprendre vos informations.
                   </p>
                 </div>
@@ -366,7 +375,7 @@ export default function Maintenance() {
             <h2 id="t-contact">Parlons de votre site.</h2>
             <p>Un mail suffit, ou je vous rappelle.</p>
             <a className="bigmail" href={MAILTO}>
-              louis.rotellini@gmail.com
+              {EMAIL}
             </a>
             <p className="contact__alt">
               <a className="btn btn--ghost" href={RAPPEL}>
@@ -378,7 +387,7 @@ export default function Maintenance() {
       </main>
 
       <Footer
-        links={[{ href: "/mentions-legales", label: "Mentions légales" }]}
+        links={[{ href: "/mentions-legales", label: "Mentions légales et confidentialité" }]}
       />
     </>
   );

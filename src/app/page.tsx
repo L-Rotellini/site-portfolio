@@ -2,14 +2,15 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup, TextShot } from "@/components/media";
-import { EMAIL, PERSON_ID, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@/lib/site";
+import { EMAIL, PERSON_ID, SITE_URL, WEBSITE_ID, jsonLd, LINKEDIN_URL, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Accueil.html
 export const metadata = pageMetadata({
   path: "/",
   title: "Louis Rotellini · développeur full-stack freelance à Lille",
   description:
-    "Développeur full-stack freelance à Lille : je développe vos pages, vos sites et vos applications web. Pour Damart depuis 2020, pour Decathlon depuis 2023.",
+    `Développeur full-stack freelance à ${S.person.city} : je développe vos pages, vos sites et vos applications web. Pour ${S.clients.damart.name} depuis ${S.clients.damart.since_year}, pour ${S.clients.decathlon.name} depuis ${S.clients.decathlon.since_year}.`,
 });
 
 // Page de profil : le métier et Lille de la carte, le portrait, le courriel du bouton de contact.
@@ -65,11 +66,12 @@ export default async function Accueil() {
             <div>
               <h1>Je développe vos pages, vos sites et vos applications web, de la conception à la mise en ligne.</h1>
               <p className="lede">
-                Pour Damart depuis 2020, pour Decathlon depuis 2023, et pour mes propres produits.{" "}
+                Pour {S.clients.damart.name} depuis {S.clients.damart.since_year}, pour {S.clients.decathlon.name} depuis{" "}
+                {S.clients.decathlon.since_year}, et pour mes propres produits.{" "}
                 <a href="#pages">Voir mes réalisations</a>.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="Me contacter" />
+            <Card role={`${S.person.roles.home}, à ${S.person.city}`} cta="Me contacter" />
           </div>
         </div>
 
@@ -78,13 +80,15 @@ export default async function Accueil() {
             <div>
               <Logo name="decathlon" />
               <p>
-                <strong>Depuis avril 2023.</strong> 131 landing pages publiées en 2026, au 6 novembre.
+                <strong>Depuis {S.clients.decathlon.since}.</strong> {S.clients.decathlon.landings.count} landing pages publiées en{" "}
+                {S.clients.decathlon.landings.year}, au {S.clients.decathlon.landings.as_of}.
               </p>
             </div>
             <div>
               <Logo name="damart" />
               <p>
-                <strong>Depuis février 2020.</strong> Chaque campagne sur trois marchés, en deux langues.
+                <strong>Depuis {S.clients.damart.since}.</strong> Chaque campagne sur {S.clients.damart.markets}, en{" "}
+                {S.clients.damart.languages}.
               </p>
             </div>
           </div>
@@ -92,9 +96,9 @@ export default async function Accueil() {
 
         <section id="pages" aria-labelledby="t-pages">
           <div className="wrap">
-            <h2 id="t-pages">Ce que j&apos;ai mis en ligne.</h2>
+            <h2 id="t-pages">Ce que j&apos;ai réalisé.</h2>
             <p className="intro">
-              Des pages chez mes clients, une application, des extensions. Le point vert mène à la page en ligne.
+              Des pages chez mes clients, une application, des extensions. Chaque lien mène à la page en ligne.
             </p>
 
             <ul className="pages">
@@ -168,8 +172,8 @@ export default async function Accueil() {
                   <Logo name="damart" className="page__logo" />
                   <h3>Une page de service interactive, sans JavaScript</h3>
                   <p>
-                    Les quatre modes de livraison : onglets, accordéons et carte animée, en CSS seul, parce que le site
-                    n&apos;accepte aucun script.
+                    Les quatre modes de livraison : onglets, accordéons et carte animée, en CSS seul, parce que la zone de contenu du
+                    CMS n&apos;accepte aucun script.
                   </p>
                 </div>
                 <div className="page__go">
@@ -188,7 +192,7 @@ export default async function Accueil() {
                   </p>
                 </div>
                 <div className="page__go">
-                  <span className="state">Livré pour Damart Belgique en 2026.</span>
+                  <span className="state">Livré pour Damart Belgique en {S.clients.damart_be_size_guide_year}.</span>
                 </div>
               </li>
 
@@ -238,7 +242,7 @@ export default async function Accueil() {
                 <ShotGroup name="extensions" />
                 <div>
                   <h3>Deux extensions WordPress publiées</h3>
-                  <p>Du PHP relu et accepté par l&apos;annuaire officiel de WordPress, que chacun peut installer.</p>
+                  <p>Du PHP relu et accepté par l&apos;annuaire officiel de WordPress, dans des extensions que chacun peut installer.</p>
                 </div>
                 <div className="page__go">
                   <a className="open" href="https://wordpress.org/plugins/antwork-field-editor/">
@@ -254,8 +258,9 @@ export default async function Accueil() {
 
             <div className="others">
               <p>
-                Entre 2017 et 2021, des missions freelance d&apos;intégration front-end, en équipe : Blancheporte,
-                Promod, Crédit Mutuel et La Foir&apos;Fouille. De 2021 à 2024, Disneyland Paris.
+                Entre {S.clients.early_missions.from} et {S.clients.early_missions.to}, des missions freelance
+                d&apos;intégration front-end, en équipe : Blancheporte, Promod, Crédit Mutuel et La Foir&apos;Fouille. De{" "}
+                {S.clients.disneyland.from} à {S.clients.disneyland.to}, {S.clients.disneyland.name}.
               </p>
               <div className="others__row">
                 <Logo name="blancheporte" />
@@ -320,8 +325,8 @@ export default async function Accueil() {
                 <h3>L&apos;IA, quand elle sert</h3>
                 <div>
                   <p>
-                    J&apos;intègre des modèles de langage dans des produits, avec les tests qui prouvent qu&apos;ils font
-                    ce qu&apos;ils prétendent. <Link href="/ia">Voir mes produits IA</Link>.
+                    J&apos;intègre des modèles de langage dans des produits, avec les tests qui prouvent que ces produits
+                    font ce qu&apos;ils annoncent. <Link href="/ia">Voir mes produits IA</Link>.
                   </p>
                 </div>
               </li>
@@ -333,11 +338,11 @@ export default async function Accueil() {
           <div className="wrap">
             <h2 id="t-contact">Un projet web à mener ?</h2>
             <p>Un mail avec ce que vous voulez construire, vos outils et votre échéance suffit pour commencer.</p>
-            <a className="bigmail" href="mailto:louis.rotellini@gmail.com">
-              louis.rotellini@gmail.com
+            <a className="bigmail" href={mailto()}>
+              {EMAIL}
             </a>
             <p className="contact__alt">
-              Ou sur <a href="https://www.linkedin.com/in/louis-rotellini/">LinkedIn</a>.
+              Ou sur <a href={LINKEDIN_URL}>LinkedIn</a>.
             </p>
           </div>
         </section>
@@ -346,7 +351,7 @@ export default async function Accueil() {
       <Footer
         links={[
           { href: "/ia", label: "Produits IA et parcours" },
-          { href: "/mentions-legales", label: "Mentions légales" },
+          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
         ]}
       />
     </>

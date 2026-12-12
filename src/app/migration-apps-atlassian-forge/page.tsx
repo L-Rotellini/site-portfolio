@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { Footer, Header } from "@/components/Chrome";
 import { Card } from "@/components/media";
-import { PERSON_ID, SITE_URL, jsonLd, pageMetadata } from "@/lib/site";
+import { EMAIL, LINKEDIN_URL, PERSON_ID, SITE_URL, jsonLd, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Migration-Forge.html
 // Page hors menu : l'accueil n'y mène pas (page d'arrivée des messages LinkedIn).
@@ -13,7 +14,7 @@ const PAGE_URL = `${SITE_URL}${PATH}`;
 const SHOW_PUBLISHED_MIGRATION = false;
 
 const DESCRIPTION =
-  "Atlassian arrête le support de Connect le 31 janvier 2027. Développeur indépendant, je migre vers Forge l'app Jira ou Confluence développée pour votre entreprise, au forfait, avec la preuve qu'elle fait toujours la même chose.";
+  `Atlassian arrête le support de Connect le ${S.legal_facts.connect.end_of_support}. Développeur indépendant, je migre vers Forge l'app Jira ou Confluence développée pour votre entreprise, au forfait, avec la preuve qu'elle fait toujours la même chose.`;
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -21,9 +22,11 @@ export const metadata = pageMetadata({
   description: DESCRIPTION,
 });
 
-// Retours à la ligne du corps en %0D%0A, comme dans le prototype.
-const MAILTO =
-  "mailto:louis.rotellini@gmail.com?subject=Migration%20de%20notre%20app%20Atlassian%20vers%20Forge&body=Bonjour%20Louis%2C%0D%0A%0D%0ANotre%20app%20%3A%0D%0AJira%2C%20Confluence%20ou%20Jira%20Service%20Management%20%3A%0D%0AO%C3%B9%20se%20trouve%20son%20code%20%3A%0D%0A%0D%0AMerci%2C";
+// Retours à la ligne du corps en CRLF, comme dans le prototype.
+const MAILTO = mailto(
+  "Migration de notre app Atlassian vers Forge",
+  "Bonjour Louis,\r\n\r\nNotre app :\r\nJira, Confluence ou Jira Service Management :\r\nOù se trouve son code :\r\n\r\nMerci,",
+);
 
 const serviceLd = {
   "@context": "https://schema.org",
@@ -45,13 +48,15 @@ const serviceLd = {
   ],
 };
 
+// Libellés et prix : source.json (offers.forge) ; le détail de chaque ligne reste ici.
+const P = Object.fromEntries(S.offers.forge.prices.map((p) => [p.id, p]));
 const PRICES = [
-  ["Lecture du code et devis", "Après signature de l'accord de confidentialité.", "Offerts"],
-  ["App légère", "Par exemple : un ou deux modules, peu ou pas de données à reprendre.", "dès 3 900 €"],
+  ["Lecture du code et devis", "Après signature de l'accord de confidentialité.", S.offers.forge.reading],
+  [P.light.label, "Par exemple : un ou deux modules, peu ou pas de données à reprendre.", P.light.price],
   [
-    "App standard",
+    P.standard.label,
     "Par exemple : plusieurs modules, des données à reprendre ou des intégrations à d'autres outils.",
-    "dès 11 900 €",
+    P.standard.price,
   ],
 ];
 
@@ -89,13 +94,13 @@ export default async function MigrationForge() {
                 même chose.
               </h1>
               <p className="lede">
-                Le 31 janvier 2027, Atlassian arrête le support de Connect, le cadre sur lequel reposent beaucoup
+                Le {S.legal_facts.connect.end_of_support}, Atlassian arrête le support de Connect, le cadre sur lequel reposent beaucoup
                 d&apos;apps Jira et Confluence construites sur mesure. Les apps du Marketplace sont migrées par leurs
                 éditeurs ; celle qui a été développée pour vous doit l&apos;être par vous. Je m&apos;en charge, au
                 forfait.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="M'écrire un mail" />
+            <Card role={`${S.person.roles.home}, à ${S.person.city}`} cta="M'écrire un mail" />
           </div>
         </div>
 
@@ -109,11 +114,11 @@ export default async function MigrationForge() {
 
         <section id="date" aria-labelledby="t-date">
           <div className="wrap">
-            <h2 id="t-date">Votre app ne peut déjà plus recevoir de mise à jour Connect.</h2>
-            <p className="intro">Et la date du 31 janvier 2027 n&apos;est pas la fin de l&apos;histoire.</p>
+            <h2 id="t-date">Si sa migration n&apos;a pas commencé, votre app ne peut déjà plus recevoir de mise à jour Connect.</h2>
+            <p className="intro">Et la date du {S.legal_facts.connect.end_of_support} n&apos;est pas la fin de l&apos;histoire.</p>
             <ul className="rows">
               <li className="row">
-                <h3>Depuis mars 2026</h3>
+                <h3>Depuis {S.legal_facts.connect.updates_blocked_since}</h3>
                 <div>
                   <p>
                     Une app sur mesure qui n&apos;a pas commencé sa migration ne peut plus recevoir de mise à jour
@@ -122,7 +127,7 @@ export default async function MigrationForge() {
                 </div>
               </li>
               <li className="row">
-                <h3>Après le 31 janvier 2027</h3>
+                <h3>Après le {S.legal_facts.connect.end_of_support}</h3>
                 <div>
                   <p>
                     Connect ne reçoit plus que les correctifs de sécurité critiques, et son usage se fait à vos
@@ -136,16 +141,14 @@ export default async function MigrationForge() {
                 <div>
                   <p>
                     Dans l&apos;administration de votre site Atlassian, la page des applications connectées signale
-                    celles qui reposent encore sur Connect. Une app construite avant février 2021, date de la sortie de bêta de Forge,
-                    y repose très probablement.
+                    celles qui reposent encore sur Connect. Une app construite avant{" "}
+                    {S.legal_facts.connect.forge_ga}, date de la sortie de bêta de Forge, y repose très probablement.
                   </p>
                 </div>
               </li>
             </ul>
             <p className="note">
-              Sources : Atlassian, « Connect end of support: what it means for custom apps and how to migrate to Forge
-              » et « Getting ready for Connect end of support » ; documentation Atlassian du module de migration
-              Connect vers Forge.
+              Sources : {S.legal_facts.connect.sources}.
             </p>
           </div>
         </section>
@@ -159,7 +162,7 @@ export default async function MigrationForge() {
                 <h3>Les mêmes tests sur les deux versions</h3>
                 <p>
                   Je fais tourner la même suite de tests sur l&apos;ancienne app et sur la nouvelle, et je vérifie
-                  qu&apos;elle repère bien une erreur introduite exprès. Vous recevez le relevé avec chaque livraison.
+                  que cette suite repère bien une erreur introduite exprès. Vous recevez le relevé avec chaque livraison.
                 </p>
               </li>
               <li>
@@ -172,7 +175,7 @@ export default async function MigrationForge() {
               <li>
                 <h3>Vos données</h3>
                 <p>
-                  Le devis précise comment celles que votre app garde dans Jira ou Confluence passent dans la nouvelle
+                  Le devis précise comment les données que votre app garde dans Jira ou Confluence passent dans la nouvelle
                   version, et le passage est vérifié dans les deux sens.
                 </p>
               </li>
@@ -199,12 +202,12 @@ export default async function MigrationForge() {
               <li>
                 <h3>Un accord de confidentialité</h3>
                 <p>
-                  Signé avant que j&apos;accède au code, il le protège pendant cinq ans et n&apos;engage aucun achat.
+                  Signé avant que j&apos;accède au code, il le protège pendant {S.offers.forge.nda_years} et n&apos;engage aucun achat.
                 </p>
               </li>
               <li>
                 <h3>Un prix ferme</h3>
-                <p>Je lis le code et vous envoie un devis au prix ferme, gratuit et sans engagement.</p>
+                <p>Je lis le code et vous envoie un devis gratuit et sans engagement, au prix ferme.</p>
               </li>
               <li>
                 <h3>La livraison</h3>
@@ -213,8 +216,8 @@ export default async function MigrationForge() {
               <li>
                 <h3>La garantie</h3>
                 <p>
-                  Pendant 30 jours après la livraison, je corrige sans frais tout écart avec le comportement de
-                  l&apos;ancienne version.
+                  Pendant {S.offers.forge.warranty_days} jours après la livraison, je corrige sans frais tout écart avec le comportement de
+                  l&apos;ancienne version que le devis n&apos;a pas signalé.
                 </p>
               </li>
             </ol>
@@ -223,10 +226,9 @@ export default async function MigrationForge() {
 
         <section className="alt" id="prix" aria-labelledby="t-prix">
           <div className="wrap">
-            <h2 id="t-prix">Les prix, hors taxes, par app.</h2>
+            <h2 id="t-prix">Les prix, {S.offers.forge.tax}, par app.</h2>
             <p className="intro">
-              Un forfait par app, fixé après lecture du code. Paiement de 50 % à la signature du devis et de 50 % à la
-              livraison.
+              Un forfait par app, fixé après lecture du code. {S.offers.forge.payment}.
             </p>
             <ul className="rows">
               {PRICES.map(([title, detail, price]) => (
@@ -256,8 +258,9 @@ export default async function MigrationForge() {
                 <h3>D&apos;où je parle</h3>
                 <div>
                   <p>
-                    Développeur web indépendant depuis 2017. Des marques me confient leurs pages depuis des années :
-                    Damart depuis 2020, Decathlon depuis 2023.
+                    Développeur web indépendant depuis {S.person.freelance_since}. Des marques me confient leurs pages
+                    depuis des années : {S.clients.damart.name} depuis {S.clients.damart.since_year},{" "}
+                    {S.clients.decathlon.name} depuis {S.clients.decathlon.since_year}.
                   </p>
                 </div>
               </li>
@@ -280,10 +283,10 @@ export default async function MigrationForge() {
             <h2 id="t-contact">Parlons de votre app.</h2>
             <p>Un mail suffit. C&apos;est moi qui vous réponds.</p>
             <a className="bigmail" href={MAILTO}>
-              louis.rotellini@gmail.com
+              {EMAIL}
             </a>
             <p className="contact__alt">
-              Ou sur <a href="https://www.linkedin.com/in/louis-rotellini/">LinkedIn</a>.
+              Ou sur <a href={LINKEDIN_URL}>LinkedIn</a>.
             </p>
           </div>
         </section>
@@ -292,7 +295,7 @@ export default async function MigrationForge() {
       <Footer
         links={[
           { href: "/", label: "Accueil" },
-          { href: "/mentions-legales", label: "Mentions légales" },
+          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
         ]}
       />
     </>

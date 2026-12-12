@@ -1,6 +1,7 @@
 import { Footer, Header } from "@/components/Chrome";
 import { Card } from "@/components/media";
-import { pageMetadata } from "@/lib/site";
+import { EMAIL, LINKEDIN_URL, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Accessibilite.html
 export const metadata = pageMetadata({
@@ -10,13 +11,15 @@ export const metadata = pageMetadata({
     "Votre site marchand doit être accessible. Je corrige vos gabarits, au forfait. Vous avez déjà un audit ? Je le lis et je chiffre la correction, sans frais.",
 });
 
+// Libellés et prix : source.json (offers.accessibilite) ; le détail de chaque ligne reste ici.
+const P = Object.fromEntries(S.offers.accessibilite.prices.map((p) => [p.id, p]));
 const PRICES = [
-  ["Lecture de votre audit existant", "Et chiffrage de la correction.", "Offerte"],
-  ["Audit sur échantillon", "17 pages, tunnel d'achat compris, rapport et projet de déclaration.", "3 900 €"],
-  ["Correction d'un composant commun", "En-tête, pied de page, menu, bandeau.", "600 €"],
-  ["Correction d'un gabarit de contenu", "Accueil, page de catégorie, fiche produit, page éditoriale.", "900 €"],
-  ["Correction d'un gabarit à formulaire", "Panier, livraison, paiement, connexion, compte, recherche.", "1 500 €"],
-  ["Vérification après correction", "Les mêmes critères, rejoués sur les pages corrigées.", "1 200 €"],
+  ["Lecture de votre audit existant", "Et chiffrage de la correction.", S.offers.accessibilite.reading],
+  [P.audit.label, `${S.offers.accessibilite.audit_pages} pages, tunnel d'achat compris, rapport et projet de déclaration.`, P.audit.price],
+  [P.component.label, "En-tête, pied de page, menu, bandeau.", P.component.price],
+  [P.content.label, "Accueil, page de catégorie, fiche produit, page éditoriale.", P.content.price],
+  [P.form.label, "Panier, livraison, paiement, connexion, compte, recherche.", P.form.price],
+  [P.verification.label, "Les mêmes critères, rejoués sur les pages corrigées.", P.verification.price],
 ];
 
 export default function Accessibilite() {
@@ -47,7 +50,7 @@ export default function Accessibilite() {
                 Je commence par l&apos;audit.
               </p>
             </div>
-            <Card role="Développeur full-stack freelance, à Lille" cta="Envoyer mon audit" />
+            <Card role={`${S.person.roles.home}, à ${S.person.city}`} cta="Envoyer mon audit" />
           </div>
         </div>
 
@@ -55,7 +58,7 @@ export default function Accessibilite() {
           <div className="wrap strip__in">
             <span>Prix fixes, annoncés avant de commencer</span>
             <span>Shopify, WordPress, Magento</span>
-            <span>RGAA, WCAG 2.1 niveau AA</span>
+            <span>{S.offers.accessibilite.standard}</span>
           </div>
         </div>
 
@@ -68,16 +71,15 @@ export default function Accessibilite() {
                 <h3>L&apos;obligation</h3>
                 <div>
                   <p>
-                    Depuis le 28 juin 2025, l&apos;European Accessibility Act impose aux services de commerce en ligne
-                    vers des consommateurs d&apos;être accessibles. Le texte français en dispense les microentreprises :
-                    moins de 10 personnes et au plus 2 M€ de chiffre d&apos;affaires annuel ou de total de bilan.
+                    Depuis le {S.legal_facts.eaa.since}, l&apos;European Accessibility Act impose aux services de commerce
+                    en ligne vers des consommateurs d&apos;être accessibles. Le texte français en dispense les
+                    microentreprises : {S.legal_facts.eaa.micro_staff} et {S.legal_facts.eaa.micro_turnover}.
                   </p>
                 </div>
               </li>
             </ul>
             <p className="note">
-              Sources : directive (UE) 2019/882 ; Code de la consommation, article D412-60 ; fiche de la DGCCRF
-              sur la directive Accessibilité.
+              Sources : {S.legal_facts.eaa.sources}.
             </p>
           </div>
         </section>
@@ -96,7 +98,7 @@ export default function Accessibilite() {
               <li>
                 <h3>Vous n&apos;avez pas d&apos;audit</h3>
                 <p>
-                  J&apos;audite un échantillon de 17 pages, tunnel d&apos;achat compris, selon la méthode du RGAA. Vous
+                  J&apos;audite un échantillon de {S.offers.accessibilite.audit_pages} pages, tunnel d&apos;achat compris, selon la méthode du RGAA. Vous
                   recevez un rapport et un projet de déclaration d&apos;accessibilité.
                 </p>
               </li>
@@ -113,7 +115,7 @@ export default function Accessibilite() {
 
         <section id="prix" aria-labelledby="t-prix">
           <div className="wrap">
-            <h2 id="t-prix">Les prix, hors taxes.</h2>
+            <h2 id="t-prix">Les prix, {S.offers.accessibilite.tax}.</h2>
             <p className="intro">Un prix par livrable. Pas de jours comptés.</p>
             <ul className="rows">
               {PRICES.map(([title, detail, price]) => (
@@ -157,8 +159,8 @@ export default function Accessibilite() {
                 <h3>D&apos;où je parle</h3>
                 <div>
                   <p>
-                    Je développe pour Damart depuis 2020 et j&apos;intègre les landing pages de Decathlon depuis 2023. Les
-                    gabarits, les formulaires et les composants sont mon quotidien.
+                    Je développe pour {S.clients.damart.name} depuis {S.clients.damart.since_year} et j&apos;intègre les landing
+                    pages de {S.clients.decathlon.name} depuis {S.clients.decathlon.since_year}. Les gabarits, les formulaires et les composants sont mon quotidien.
                   </p>
                 </div>
               </li>
@@ -170,14 +172,11 @@ export default function Accessibilite() {
           <div className="wrap">
             <h2 id="t-contact">Envoyez-moi votre audit, ou l&apos;adresse de votre site.</h2>
             <p>Je vous réponds avec ce qui se corrige et pour combien.</p>
-            <a
-              className="bigmail"
-              href="mailto:louis.rotellini@gmail.com?subject=Accessibilit%C3%A9%20de%20notre%20site%20marchand"
-            >
-              louis.rotellini@gmail.com
+            <a className="bigmail" href={mailto("Accessibilité de notre site marchand")}>
+              {EMAIL}
             </a>
             <p className="contact__alt">
-              Ou sur <a href="https://www.linkedin.com/in/louis-rotellini/">LinkedIn</a>.
+              Ou sur <a href={LINKEDIN_URL}>LinkedIn</a>.
             </p>
           </div>
         </section>
@@ -186,7 +185,7 @@ export default function Accessibilite() {
       <Footer
         links={[
           { href: "/", label: "Accueil" },
-          { href: "/mentions-legales", label: "Mentions légales" },
+          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
         ]}
       />
     </>

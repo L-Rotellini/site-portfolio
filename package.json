@@ -8,11 +8,16 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "source:render": "node scripts/source-render.mjs",
+    "source:check": "node scripts/source-render.mjs --check && node scripts/source-check.mjs",
+    "source:sync-publisher": "node scripts/source-sync-publisher.mjs",
+    "source:live": "node scripts/source-check-live.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
-    "next": "^15.5.15",
+    "next": "^15.5.29",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -25,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "15.5.29",
     "postcss": "^8.5.6",
     "typescript": "^5"
   }

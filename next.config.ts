@@ -25,6 +25,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Métadonnées (titre, description, Open Graph) toujours dans le <head>, pour tous les visiteurs et robots :
+  // sans ce réglage, Next.js 15 les envoie en fin de flux aux navigateurs, et les outils qui lisent le <head>
+  // (Lighthouse, robots sans JavaScript) ne trouvent pas la description.
+  htmlLimitedBots: /.*/,
   images: {
     // 384 et 512 en tête de deviceSizes : les vignettes .page__shot (268 à 348 px affichés) ont une
     // variante proche de leur taille, même si sizes contient « vw » (next/image retire alors du srcset
