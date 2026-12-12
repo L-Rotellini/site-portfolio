@@ -1,5 +1,5 @@
 {
-  "from": "L-Rotellini/site-antwork, source.json, main",
+  "from": "L-Rotellini/site-antwork, source.json, claude/phone-only-on-portfolio",
   "note": "Écrit par scripts/source-sync-publisher.mjs : ne pas modifier ici, changer le source.json d'antwork.fr et relancer le script.",
   "publisher": {
     "brand": "Antwork",
@@ -13,13 +13,18 @@
       "fr": "entreprise individuelle"
     },
     "siren": "800 503 476",
+    "vat_number": {
+      "value": "FR0E800503476",
+      "note": "numéro individuel de TVA (CGI art. 286 ter), attribué par le SIE le 20/11/2026, valide dans VIES le 11/12/2026 (fiche Patrimoine, TVA et franchise) ; Louis reste en franchise en base pour ses clients français ; ne pas confondre avec FR57800503476 affiché par societe.com",
+      "required_by": "LCEN art. 19 : site qui propose des services à distance, éditeur identifié à la TVA"
+    },
     "publication_director": "Louis Rotellini",
     "address": "30 rue du Maréchal Foch, 59133 Camphin-en-Carembault, France",
     "email": "contact@antwork.fr",
     "email_services": "louis@antwork.fr",
     "phone": {
       "value": "06 15 76 72 72",
-      "only_on": "/legal, notice française (LCEN, décision de Louis du 30/11/2026), et conditions de vente des produits payants (/terms-of-sale, /conditions-de-vente, /picture-set/terms, /picture-set/conditions : garant de la garantie légale du numérique, décision de Louis du 07/12/2026) ; hors d'antwork.fr, les mentions légales de Jouriel (/mentions-legales de l'app) et les pages légales de Size Chart (conditions /terms et /conditions, section Legal notice (mentions légales) de la politique de Size Chart), où les produits le reprennent depuis ce bloc (LCEN, décision de Louis du 30/11/2026 ; conditions des produits payants, décision de Louis du 07/12/2026 ; section mentions légales des politiques, Claude, sur délégation, 07/12/2026)",
+      "only_on": "/legal, notice française (LCEN, décision de Louis du 30/11/2026), et conditions de vente des produits payants (/terms-of-sale, /conditions-de-vente, /picture-set/terms, /picture-set/conditions : garant de la garantie légale du numérique, décision de Louis du 07/12/2026) ; hors d'antwork.fr, les mentions légales de louisrotellini.fr (/mentions-legales, LCEN art. 1-1 : Claude, sur délégation, 12/12/2026), les mentions légales de Jouriel (/mentions-legales de l'app) et les pages légales de Size Chart (conditions /terms et /conditions, section Legal notice (mentions légales) de la politique de Size Chart), où les produits le reprennent depuis ce bloc (LCEN, décision de Louis du 30/11/2026 ; conditions des produits payants, décision de Louis du 07/12/2026 ; section mentions légales des politiques, Claude, sur délégation, 07/12/2026)",
       "international": "+33 6 15 76 72 72"
     },
     "legal_notice_url": "https://antwork.fr/legal",

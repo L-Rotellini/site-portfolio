@@ -33,6 +33,7 @@ export default function MentionsLegales() {
             <p>{S.person.name}, entrepreneur individuel (EI).</p>
             <ul>
               <li>SIREN : {S.publisher.siren}</li>
+              <li>Numéro de TVA intracommunautaire : {S.publisher.vat_number}</li>
               <li>Adresse : {S.publisher.address}</li>
               <li>Téléphone : {S.publisher.phone}</li>
               <li>Directeur de la publication : {S.publisher.publication_director}</li>

@@ -195,6 +195,7 @@ export const S = {
     "legal_name": "Louis Rotellini EI",
     "legal_form": "entreprise individuelle",
     "siren": "800 503 476",
+    "vat_number": "FR0E800503476",
     "address": "30 rue du Maréchal Foch, 59133 Camphin-en-Carembault, France",
     "phone": "06 15 76 72 72",
     "publication_director": "Louis Rotellini"

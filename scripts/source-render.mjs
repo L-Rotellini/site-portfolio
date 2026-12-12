@@ -24,6 +24,7 @@ export function loadContext(root = ROOT) {
       legal_name: p.legal_name,
       legal_form: p.legal_form.fr,
       siren: p.siren,
+      vat_number: p.vat_number.value,
       address: p.address,
       phone: p.phone.value,
       publication_director: p.publication_director,
