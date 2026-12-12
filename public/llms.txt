@@ -14,4 +14,4 @@ Site en français.
 
 ## Optional
 
-- [Mentions légales](https://www.louisrotellini.fr/mentions-legales)
+- [Mentions légales et confidentialité](https://www.louisrotellini.fr/mentions-legales)

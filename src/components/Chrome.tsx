@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { S } from "@/lib/source-values";
 
 // En-tête et pied de page communs. Chaque page passe ses liens, repris du prototype.
 
@@ -31,7 +32,9 @@ export function Footer({ links }: { links: { href: string; label: string }[] }) 
   return (
     <footer>
       <div className="wrap foot">
-        <span>© 2026 Louis Rotellini, entrepreneur individuel à Lille</span>
+        <span>
+          © {S.site.copyright_year} {S.person.name}, entrepreneur individuel près de {S.person.city}
+        </span>
         <nav aria-label="Pied de page">
           {links.map((l) => (
             <Link key={l.href} href={l.href}>

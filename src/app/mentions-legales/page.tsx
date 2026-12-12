@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
-import { pageMetadata } from "@/lib/site";
+import { EMAIL, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Mentions-legales.html
-// Seule page où le téléphone apparaît en clair (obligation légale).
+// Seule page où le téléphone apparaît en clair (obligation légale). Mentions légales et politique de
+// confidentialité du site : les faits viennent de source.json et publisher.json (objet S).
 export const metadata = pageMetadata({
   path: "/mentions-legales",
-  title: "Mentions légales · Louis Rotellini",
+  title: "Mentions légales et confidentialité · Louis Rotellini",
   description:
-    "Informations légales relatives au site louisrotellini.fr, conformément à la loi pour la confiance dans l'économie numérique.",
+    "Informations légales relatives au site louisrotellini.fr, conformément à la loi pour la confiance dans l'économie numérique, et traitement de vos données personnelles.",
 });
 
 export default function MentionsLegales() {
@@ -22,45 +24,90 @@ export default function MentionsLegales() {
       <main id="contenu">
         <section className="legal">
           <div className="wrap">
-            <h1>Mentions légales.</h1>
+            <h1>Mentions légales et confidentialité.</h1>
             <p className="intro">
               Informations légales relatives au site louisrotellini.fr, conformément à la loi pour la confiance dans
-              l&apos;économie numérique.
+              l&apos;économie numérique, et traitement de vos données personnelles.
             </p>
             <h2>Éditeur</h2>
-            <p>Louis Rotellini, entrepreneur individuel (EI).</p>
+            <p>{S.person.name}, entrepreneur individuel (EI).</p>
             <ul>
-              <li>SIREN : 800 503 476</li>
-              <li>Adresse : 30 rue du Maréchal Foch, 59133 Camphin-en-Carembault</li>
-              <li>Téléphone : 06 15 76 72 72</li>
-              <li>Directeur de la publication : Louis Rotellini</li>
+              <li>SIREN : {S.publisher.siren}</li>
+              <li>Numéro de TVA intracommunautaire : {S.publisher.vat_number}</li>
+              <li>Adresse : {S.publisher.address}</li>
+              <li>Téléphone : {S.publisher.phone}</li>
+              <li>Directeur de la publication : {S.publisher.publication_director}</li>
               <li>
-                E-mail : <a href="mailto:louis.rotellini@gmail.com">louis.rotellini@gmail.com</a>
+                E-mail : <a href={mailto()}>{EMAIL}</a>
               </li>
             </ul>
             <h2>Hébergeur</h2>
-            <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Contact :{" "}
-              <a href="https://vercel.com/contact">vercel.com/contact</a>.
+            <p>
+              {S.host.name}, {S.host.address}, {S.host.country}. Téléphone : {S.host.phone}. Contact :{" "}
+              <a href={S.host.contact}>{S.host.contact.replace("https://", "")}</a>.
             </p>
             <h2>Propriété intellectuelle</h2>
             <p>
               L&apos;ensemble des contenus présents sur ce site (textes, code, images, structure) est protégé par le
-              droit d&apos;auteur. Toute reproduction, même partielle, est soumise à autorisation préalable.
+              droit d&apos;auteur. Toute reproduction, même partielle, est soumise à autorisation préalable, sous réserve des exceptions prévues par la loi, dont la courte citation (article L122-5 du Code de la propriété intellectuelle).
             </p>
-            <h2>Données personnelles</h2>
+            <h2 id="confidentialite">Données personnelles</h2>
             <p>
-              Ce site n&apos;utilise aucun cookie tiers à des fins publicitaires. Les statistiques de visite sont
-              mesurées par Vercel Web Analytics, sans cookie tiers : chaque visiteur est identifié par une
-              empreinte calculée à partir de la requête, et sa session est effacée après 24 heures.
+              Le responsable du traitement est {S.person.name}, éditeur du site. Ce site n&apos;a ni compte ni
+              formulaire : les seules données que vous me transmettez vous-même sont celles de vos courriels et de vos messages LinkedIn ; les données
+              techniques des visites sont traitées par mon hébergeur, comme expliqué ci-dessous. Ce site
+              ne dépose aucun cookie de mesure d&apos;audience ni de publicité ; seul le contrôle anti-robot de
+              l&apos;hébergeur peut poser un cookie technique, nécessaire à la sécurité du site.
             </p>
-            <ul>
-              <li>Aucune création de profil utilisateur</li>
-              <li>Aucun cookie publicitaire</li>
-            </ul>
-            <h2>Contact</h2>
+            <h3>Mesure d&apos;audience</h3>
             <p>
-              Pour toute question relative aux mentions légales ou à la protection des données :{" "}
-              <a href="mailto:louis.rotellini@gmail.com">louis.rotellini@gmail.com</a>.
+              Les visites sont comptées par {S.analytics.tool}, sans cookie. Un visiteur est reconnu par une empreinte
+              calculée à partir de la requête, et la session est effacée après {S.analytics.session_hours} heures.
+              Seules des statistiques agrégées en ressortent : {S.analytics.data} ; je peux les consulter sur {S.analytics.stats_window}, et {S.host.name} peut les garder plus longtemps. Ce comptage repose sur mon intérêt
+              légitime à savoir quelles pages sont lues.
+            </p>
+            <h3>Hébergement</h3>
+            <p>
+              Pour vous servir les pages et protéger le site contre les robots, mon hébergeur {S.host.name} traite
+              l&apos;adresse IP et les informations techniques de chaque requête. Les journaux d&apos;exécution que je peux consulter sont
+              conservés {S.hosting.log_retention}, et le tableau de bord de sécurité de {S.host.name} me montre, par défaut, le trafic sur{" "}
+              {S.hosting.firewall_view} par adresse IP ; {S.host.name} garde aussi, pour son propre compte, des données
+              d&apos;usage et de sécurité selon sa <a href={S.privacy.host_privacy_url}>politique de confidentialité</a>.
+              Ce traitement repose sur mon intérêt légitime à faire fonctionner le site et à le sécuriser.
+            </p>
+            <h3>Vos messages</h3>
+            <p>
+              Si vous m&apos;écrivez par e-mail, votre adresse e-mail et votre message sont reçus dans ma messagerie{" "}
+              {S.privacy.email_tool}. Je les utilise pour vous répondre et, si nous travaillons ensemble, pour notre
+              mission : c&apos;est nécessaire au devis ou au contrat que vous demandez, ou, à défaut, à mon intérêt
+              légitime à vous répondre. Je les garde {S.privacy.email_retention}, plus longtemps seulement quand la
+              loi l&apos;exige (factures, par exemple). Si vous m&apos;écrivez sur LinkedIn, votre message reste sur LinkedIn,
+              qui le traite selon sa propre <a href={S.privacy.linkedin_privacy_url}>politique de confidentialité</a> ;
+              je l&apos;utilise pour les mêmes finalités, sans en garder de copie ailleurs, et je supprime la conversation de ma
+              messagerie LinkedIn {S.privacy.email_retention} ; elle reste dans la vôtre jusqu&apos;à ce que vous la supprimiez.
+            </p>
+            <h3>Destinataires et transferts</h3>
+            <p>
+              Aucune donnée n&apos;est vendue ni cédée. En dehors de LinkedIn, vos données ne sont confiées qu&apos;à {S.host.name}, pour
+              l&apos;hébergement et la mesure d&apos;audience, avec ses propres sous-traitants, et à {S.privacy.email_provider}, qui
+              fournit ma messagerie {S.privacy.email_tool} selon sa propre politique de confidentialité et peut les transférer à Google LLC.{" "}
+              {S.host.name} et Google LLC sont établies aux {S.host.country} et
+              certifiées au {S.privacy.transfer_framework}, qui fait l&apos;objet d&apos;une{" "}
+              {S.privacy.transfer_adequacy}.
+            </p>
+            <h3>Vos droits</h3>
+            <p>
+              Vous pouvez à tout moment vous opposer aux traitements fondés sur mon intérêt légitime (mesure
+              d&apos;audience, hébergement, réponse à vos messages) en écrivant à <a href={mailto()}>{EMAIL}</a>. Pour
+              l&apos;hébergement, je peux maintenir le traitement nécessaire à la sécurité du site (motif légitime et
+              impérieux). Pour la mesure d&apos;audience, qui ne vous reconnaît pas d&apos;un jour à l&apos;autre, vous pouvez
+              aussi bloquer son script dans votre navigateur.
+            </p>
+            <p>
+              Vous pouvez demander l&apos;accès à vos données, leur rectification, leur effacement, la limitation de leur
+              traitement ou leur portabilité, en écrivant à{" "}
+              <a href={mailto()}>{EMAIL}</a>. Vous pouvez aussi adresser une réclamation à la{" "}
+              <a href={S.privacy.authority_url}>{S.privacy.authority}</a>.
             </p>
           </div>
         </section>

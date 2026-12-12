@@ -2,7 +2,8 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import { PERSON_ID, SITE_URL, jsonLd, pageMetadata } from "@/lib/site";
+import { EMAIL, PERSON_ID, SITE_URL, jsonLd, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/Ceder.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
@@ -21,11 +22,11 @@ export const metadata = pageMetadata({
 const FAQ = [
   [
     "Combien vaut ma clientèle ?",
-    "Cela dépend surtout de ce qui revient chaque année (maintenance, hébergement), de l'ancienneté de vos clients et de l'état de leurs sites. Je ne donne pas de chiffre à l'aveugle : la proposition vient après avoir vu les contrats.",
+    "Cela dépend surtout de ce qui revient chaque année (maintenance, hébergement), de l'ancienneté de vos clients et de l'état de leurs sites. Je ne donne pas de chiffre à l'aveugle : je fais ma proposition après avoir vu les contrats.",
   ],
   [
     "Mes clients doivent-ils être d'accord ?",
-    "Oui, chacun. Votre lettre le leur demande, et leur réponse écrite vaut accord. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
+    "Oui, chacun. Votre message le leur demande, et leur réponse écrite vaut accord. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
   ],
   [
     "Mes sites sont anciens, est-ce un problème ?",
@@ -106,7 +107,7 @@ export default async function Ceder() {
                 et vous êtes payé pour la clientèle que vous avez construite.
               </p>
             </div>
-            <Card role="Développeur web, à Lille" cta="Parler de ma cession" />
+            <Card role={`${S.person.roles.cession}, à ${S.person.city}`} cta="Parler de ma cession" />
           </div>
         </div>
 
@@ -164,7 +165,7 @@ export default async function Ceder() {
 
         <section className="how" id="etapes" aria-labelledby="t-etapes">
           <div className="wrap">
-            <h2 id="t-etapes">Six étapes, sur un calendrier fixé ensemble.</h2>
+            <h2 id="t-etapes">{S.offers.cession.steps}, sur un calendrier fixé ensemble.</h2>
             <ol className="steps steps--n">
               <li>
                 <h3>Un premier échange, confidentiel</h3>
@@ -198,7 +199,7 @@ export default async function Ceder() {
               </li>
               <li>
                 <h3>Le solde du prix</h3>
-                <p>Douze mois après la signature, selon les clients restés.</p>
+                <p>{S.offers.cession.balance_after}, selon les clients restés.</p>
                 <span className="paid">Solde versé</span>
               </li>
             </ol>
@@ -239,7 +240,7 @@ export default async function Ceder() {
                   <h3>Des sites WordPress créés ou entretenus</h3>
                   <p>
                     J&apos;entretiens deux sites WordPress pour leur propriétaire : développement, mises à jour, sauvegardes,
-                    formulaires, référencement. J&apos;ai créé celui de Quai 38.
+                    formulaires, référencement. J&apos;ai créé le site de Quai 38.
                   </p>
                 </div>
                 <div className="page__go">
@@ -259,8 +260,8 @@ export default async function Ceder() {
                 <div>
                   <h3>Plusieurs CMS, pour des enseignes</h3>
                   <p>
-                    J&apos;ai intégré et développé sur WordPress, Magento et d&apos;autres, notamment pour Damart et
-                    Decathlon.
+                    J&apos;ai intégré et développé sur WordPress, et sur {S.clients.damart.cms} pour{" "}
+                    {S.clients.damart.name}, et sur {S.clients.decathlon.cms} pour {S.clients.decathlon.name}.
                   </p>
                 </div>
                 <div className="page__go">
@@ -272,7 +273,7 @@ export default async function Ceder() {
               </li>
             </ul>
             <div className="others">
-              <p>Des enseignes pour qui je travaille ou j&apos;ai travaillé, en missions freelance.</p>
+              <p>Des enseignes pour lesquelles je travaille ou j&apos;ai travaillé, en missions freelance.</p>
               <div className="others__row">
                 <Logo name="decathlon" />
                 <Logo name="damart" />
@@ -310,8 +311,8 @@ export default async function Ceder() {
               <li>L&apos;hébergeur</li>
               <li>L&apos;échéance que vous avez en tête</li>
             </ul>
-            <a className="bigmail" href="mailto:louis.rotellini@gmail.com?subject=Cession%20de%20client%C3%A8le%20web">
-              louis.rotellini@gmail.com
+            <a className="bigmail" href={mailto("Cession de clientèle web")}>
+              {EMAIL}
             </a>
           </div>
         </section>
@@ -320,7 +321,7 @@ export default async function Ceder() {
       <Footer
         links={[
           { href: "/", label: "louisrotellini.fr" },
-          { href: "/mentions-legales", label: "Mentions légales" },
+          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
         ]}
       />
     </>

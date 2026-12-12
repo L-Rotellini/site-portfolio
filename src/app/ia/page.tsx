@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Footer, Header } from "@/components/Chrome";
 import { Card, Shot } from "@/components/media";
-import { pageMetadata } from "@/lib/site";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, mailto, pageMetadata } from "@/lib/site";
+import { S } from "@/lib/source-values";
 
 // Prototype : docs/refonte/prototype/IA.html
 export const metadata = pageMetadata({
@@ -38,13 +39,13 @@ export default function IA() {
                 AI Product Engineer. <a href="#produits">Voir mes produits</a>.
               </p>
             </div>
-            <Card role="AI Product Engineer, à Lille" cta="Me contacter" />
+            <Card role={`${S.person.roles.ia}, à ${S.person.city}`} cta="Me contacter" />
           </div>
         </div>
 
         <div className="strip">
           <div className="wrap strip__in">
-            <span>Full-Stack : Next.js, TypeScript, Node.js</span>
+            <span>Full-stack : Next.js, TypeScript, Node.js</span>
             <span>Intégration LLM, RAG, agents IA</span>
             <span>Évaluation de modèles</span>
           </div>
@@ -71,7 +72,7 @@ export default function IA() {
                   </p>
                   <p className="proof">
                     Aucun document conservé côté serveur par DocTap : ni base, ni espace de fichiers. En mode IA,
-                    Mistral conserve entrées et sorties 30 jours.
+                    Mistral conserve entrées et sorties {S.products.doctap.mistral_retention_days} jours.
                   </p>
                   <p className="tags">Next.js, TypeScript, IndexedDB, pdf-lib, Mistral</p>
                 </div>
@@ -177,8 +178,9 @@ export default function IA() {
                 <h3>Aujourd&apos;hui</h3>
                 <div>
                   <p>
-                    Webmaster à l&apos;IÉSEG depuis 2024, où je développe en front-end et en PHP, et freelance pour
-                    Decathlon depuis 2023 et Damart depuis 2020. Je construis mes produits IA à côté.
+                    {S.person.employer.role} à l&apos;{S.person.employer.name} depuis {S.person.employer.since}, où je développe en
+                    front-end et en PHP, et freelance pour {S.clients.decathlon.name} depuis {S.clients.decathlon.since_year} et{" "}
+                    {S.clients.damart.name} depuis {S.clients.damart.since_year}. Je construis mes produits IA à côté.
                   </p>
                 </div>
               </li>
@@ -186,8 +188,8 @@ export default function IA() {
                 <h3>Avant</h3>
                 <div>
                   <p>
-                    Une dizaine d&apos;années de web : l&apos;intégration d&apos;abord, puis le développement front-end
-                    sur plusieurs CMS. Disneyland Paris de 2021 à 2024, en équipe agile.
+                    L&apos;intégration d&apos;abord, puis le développement front-end
+                    sur plusieurs CMS. {S.clients.disneyland.name} de {S.clients.disneyland.from} à {S.clients.disneyland.to}, en équipe agile.
                   </p>
                 </div>
               </li>
@@ -208,12 +210,12 @@ export default function IA() {
           <div className="wrap">
             <h2 id="t-contact">Un poste ou une mission IA ?</h2>
             <p>Écrivez-moi.</p>
-            <a className="bigmail" href="mailto:louis.rotellini@gmail.com">
-              louis.rotellini@gmail.com
+            <a className="bigmail" href={mailto()}>
+              {EMAIL}
             </a>
             <p className="contact__alt">
-              <a href="https://github.com/L-Rotellini">GitHub</a> ·{" "}
-              <a href="https://www.linkedin.com/in/louis-rotellini/">LinkedIn</a>
+              <a href={GITHUB_URL}>GitHub</a> ·{" "}
+              <a href={LINKEDIN_URL}>LinkedIn</a>
             </p>
           </div>
         </section>
@@ -222,7 +224,7 @@ export default function IA() {
       <Footer
         links={[
           { href: "/", label: "Accueil" },
-          { href: "/mentions-legales", label: "Mentions légales" },
+          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
         ]}
       />
     </>

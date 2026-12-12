@@ -1,0 +1,103 @@
+{
+  "from": "L-Rotellini/site-antwork, source.json, claude/phone-only-on-portfolio",
+  "note": "Écrit par scripts/source-sync-publisher.mjs : ne pas modifier ici, changer le source.json d'antwork.fr et relancer le script.",
+  "publisher": {
+    "brand": "Antwork",
+    "legal_name": "Louis Rotellini EI",
+    "trade_name": {
+      "en": "trading as Antwork",
+      "fr": "nom commercial Antwork"
+    },
+    "legal_form": {
+      "en": "sole trader",
+      "fr": "entreprise individuelle"
+    },
+    "siren": "800 503 476",
+    "vat_number": {
+      "value": "FR0E800503476",
+      "note": "numéro individuel de TVA (CGI art. 286 ter), attribué par le SIE le 20/11/2026, valide dans VIES le 11/12/2026 (fiche Patrimoine, TVA et franchise) ; Louis reste en franchise en base pour ses clients français ; ne pas confondre avec FR57800503476 affiché par societe.com",
+      "required_by": "LCEN art. 19 : site qui propose des services à distance, éditeur identifié à la TVA"
+    },
+    "publication_director": "Louis Rotellini",
+    "address": "30 rue du Maréchal Foch, 59133 Camphin-en-Carembault, France",
+    "email": "contact@antwork.fr",
+    "email_services": "louis@antwork.fr",
+    "phone": {
+      "value": "06 15 76 72 72",
+      "only_on": "/legal, notice française (LCEN, décision de Louis du 30/11/2026), et conditions de vente des produits payants (/terms-of-sale, /conditions-de-vente, /picture-set/terms, /picture-set/conditions : garant de la garantie légale du numérique, décision de Louis du 07/12/2026) ; hors d'antwork.fr, les mentions légales de louisrotellini.fr (/mentions-legales, LCEN art. 1-1 : Claude, sur délégation, 12/12/2026), les mentions légales de Jouriel (/mentions-legales de l'app) et les pages légales de Size Chart (conditions /terms et /conditions, section Legal notice (mentions légales) de la politique de Size Chart), où les produits le reprennent depuis ce bloc (LCEN, décision de Louis du 30/11/2026 ; conditions des produits payants, décision de Louis du 07/12/2026 ; section mentions légales des politiques, Claude, sur délégation, 07/12/2026)",
+      "international": "+33 6 15 76 72 72"
+    },
+    "legal_notice_url": "https://antwork.fr/legal",
+    "footer_name": "Louis Rotellini",
+    "website": "https://antwork.fr",
+    "mediator": {
+      "status": "joined",
+      "name": "CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice)",
+      "address": "49 rue de Ponthieu, 75008 Paris, France",
+      "phone": {
+        "en": "+33 1 89 47 00 14",
+        "fr": "01 89 47 00 14"
+      },
+      "email": "litiges@cm2c.net",
+      "website": "https://www.cm2c.net/declarer-un-litige.php",
+      "placeholder": {
+        "en": "[MEDIATOR NAME, ADDRESS AND WEBSITE: not established yet, to be filled in before publication]",
+        "fr": "[MEDIATOR : nom, adresse et site du médiateur, non établis, à compléter avant publication]"
+      },
+      "note": "Adhésion payée par Louis le 08/12/2026 (48 € pour 3 ans). Coordonnées : mention fournie par CM2C dans l'espace professionnel (08/12/2026 ; adhésion valable jusqu'au 08/12/2029) et liste des organismes de REL de la Commission européenne (consumer-redress.ec.europa.eu). CM2C ne traite les litiges qu'en français : les conditions en anglais le disent. Le placeholder reste pour un futur changement de médiateur."
+    },
+    "email_design": {
+      "note": "Gabarit commun des courriels signés Antwork (dessin v3d aéré, validé par Louis le 08/12/2026) : prospection, signatures de messagerie, accusé de rétractation, rappel de renouvellement. Les courriels des produits (Jouriel, Freemius, alertes de Size Chart) suivent leur propre charte. Sans logo, sans fond ni couleur de texte imposée ; aucun lien cliquable dans un premier message à froid ; jamais « EI », SIREN, téléphone ni adresse postale ; toujours texte et HTML ; gris et bleu passent à secondary_dark et link_dark quand le lecteur est en mode sombre (dark_style, contraste 4,5:1 dans les deux modes, choix de Louis du 08/12/2026). Rendu de référence : docs/courriels/gabarit.py du dépôt site-antwork.",
+      "version": "2026-12-08.2",
+      "font_stack": "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
+      "colors": {
+        "secondary": "#6b7179",
+        "link": "#4169f5",
+        "rule": "#c9c9c9",
+        "rule_adaptive": "rgba(127,127,127,0.35)",
+        "secondary_dark": "#9aa1a9",
+        "link_dark": "#8fa6ff"
+      },
+      "styles": {
+        "wrapper": "margin:0;padding:0;",
+        "outer_table": "border-collapse:collapse;",
+        "outer_cell": "padding:8px 0;",
+        "inner_table": "width:100%;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;",
+        "paragraph": "font-size:15px;line-height:1.7;padding:0 0 20px 0;",
+        "paragraph_last": "font-size:15px;line-height:1.7;padding:0 0 32px 0;",
+        "box_row": "padding:0 0 20px 0;",
+        "box_table": "border-collapse:collapse;border:2px solid #4169f5;",
+        "box_cell": "padding:14px 18px;font-size:15px;line-height:1.5;font-weight:600;",
+        "signature_row": "padding:0 0 24px 0;",
+        "signature_table": "border-collapse:collapse;border-top:1px solid #c9c9c9;border-top-color:rgba(127,127,127,0.35);width:100%;",
+        "signature_cell": "padding:20px 0 0 0;font-size:14px;line-height:1.6;",
+        "signature_name": "font-weight:600;",
+        "signature_role": "color:#6b7179;",
+        "signature_links": "padding-top:8px;",
+        "link": "color:#4169f5;text-decoration:none;white-space:nowrap;",
+        "plain_address": "white-space:nowrap;",
+        "brand": "font-weight:600;letter-spacing:0.08em;font-size:12px;text-transform:uppercase;",
+        "separator": "color:#6b7179;",
+        "footer": "font-size:12px;line-height:1.6;color:#6b7179;padding:0 0 6px 0;",
+        "footer_link": "color:#6b7179;text-decoration:underline;",
+        "quote": "margin:18px 0 0;",
+        "quote_header": "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;color:#6b7179;margin:0 0 8px;",
+        "quote_block": "margin:0;padding:0 0 0 14px;border-left:2px solid #c9c9c9;border-left-color:rgba(127,127,127,0.45);"
+      },
+      "separator_text": "  ·  ",
+      "text_signature_delimiter": "--",
+      "dark_style": "<style>:root{color-scheme:light dark;supported-color-schemes:light dark;}@media (prefers-color-scheme:dark){[style*='color:#6b7179']{color:#9aa1a9 !important;}[style*='color:#4169f5']{color:#8fa6ff !important;}[style*='solid #4169f5']{border-color:#8fa6ff !important;}}</style>"
+    }
+  },
+  "host": {
+    "name": "Vercel Inc.",
+    "address": "440 N Barranca Avenue #4133, Covina, CA 91723",
+    "country": {
+      "en": "United States",
+      "fr": "États-Unis"
+    },
+    "phone": "+1 559 288 7060",
+    "phone_source": "https://vercel.com/legal/dmca-policy",
+    "contact": "https://vercel.com/contact"
+  }
+}
