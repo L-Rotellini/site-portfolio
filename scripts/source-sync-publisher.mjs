@@ -7,6 +7,9 @@
 //   node scripts/source-sync-publisher.mjs --file <chemin>  depuis une copie locale du source.json du site
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 const arg = (name) => {
   const i = process.argv.indexOf(name);
@@ -30,5 +33,5 @@ const copy = {
   publisher: site.publisher,
   host: site.host,
 };
-writeFileSync("publisher.json", `${JSON.stringify(copy, null, 2)}\n`);
+writeFileSync(`${ROOT}publisher.json`, `${JSON.stringify(copy, null, 2)}\n`);
 console.log(`publisher.json écrit depuis ${copy.from}.`);
