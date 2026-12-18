@@ -1,4 +1,87 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge*)",
+      "Bash(gh pr -R * merge*)",
+      "Bash(gh pr --repo * merge*)",
+      "Bash(gh pr --repo=* merge*)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *repos/*/merges*)",
+      "Bash(gh api *graphql*mergePullRequest*)",
+      "Bash(gh api *graphql*mergeBranch*)",
+      "Bash(gh api *graphql*enablePullRequestAutoMerge*)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main)",
+      "Bash(git push *:main *)",
+      "Bash(git push *:refs/heads/main*)",
+      "Bash(git push * +main*)",
+      "Bash(git push * refs/heads/main*)",
+      "Bash(git push*--all*)",
+      "Bash(git push*--mirror*)",
+      "Bash(git -C * push * main)",
+      "Bash(git -C * push * main *)",
+      "Bash(git -C * push *:main*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh pr -R * merge*)",
+      "PowerShell(gh pr --repo * merge*)",
+      "PowerShell(gh pr --repo=* merge*)",
+      "PowerShell(gh api *pulls/*/merge*)",
+      "PowerShell(gh api *repos/*/merges*)",
+      "PowerShell(gh api *graphql*mergePullRequest*)",
+      "PowerShell(gh api *graphql*mergeBranch*)",
+      "PowerShell(gh api *graphql*enablePullRequestAutoMerge*)",
+      "PowerShell(git push * main)",
+      "PowerShell(git push * main *)",
+      "PowerShell(git push *:main)",
+      "PowerShell(git push *:main *)",
+      "PowerShell(git push *:refs/heads/main*)",
+      "PowerShell(git push * +main*)",
+      "PowerShell(git push * refs/heads/main*)",
+      "PowerShell(git push*--all*)",
+      "PowerShell(git push*--mirror*)",
+      "PowerShell(git -C * push * main)",
+      "PowerShell(git -C * push * main *)",
+      "PowerShell(git -C * push *:main*)",
+      "mcp__*__merge_pull_request",
+      "Bash(vercel)",
+      "Bash(vercel *)",
+      "Bash(npx vercel*)",
+      "Bash(npx * vercel*)",
+      "Bash(npm exec vercel*)",
+      "Bash(npm exec * vercel*)",
+      "Bash(pnpm vercel*)",
+      "Bash(pnpm dlx vercel*)",
+      "Bash(bunx vercel*)",
+      "Bash(*node_modules/.bin/vercel*)",
+      "Bash(curl *api.vercel.com*)",
+      "PowerShell(vercel)",
+      "PowerShell(vercel *)",
+      "PowerShell(npx vercel*)",
+      "PowerShell(npx * vercel*)",
+      "PowerShell(npm exec vercel*)",
+      "PowerShell(npm exec * vercel*)",
+      "PowerShell(pnpm vercel*)",
+      "PowerShell(pnpm dlx vercel*)",
+      "PowerShell(bunx vercel*)",
+      "PowerShell(*node_modules/.bin/vercel*)",
+      "PowerShell(curl *api.vercel.com*)",
+      "mcp__*ercel__create_deployment",
+      "mcp__*ercel__request_promote",
+      "mcp__*ercel__request_rollback",
+      "mcp__*ercel__assign_alias",
+      "mcp__*ercel__start_rolling_release",
+      "mcp__*ercel__approve_rolling_release_stage",
+      "mcp__*ercel__complete_rolling_release",
+      "mcp__*ercel__update_project",
+      "mcp__*ercel__add_project_domain",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.local.example)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -22,6 +105,17 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/pr-revues.sh\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verifier-avant-arret.mjs\"",
+            "timeout": 300
           }
         ]
       }
