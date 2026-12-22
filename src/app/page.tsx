@@ -80,7 +80,7 @@ export default async function Accueil() {
             <div>
               <Logo name="decathlon" />
               <p>
-                <strong>Depuis {S.clients.decathlon.since}.</strong> {S.clients.decathlon.landings.count} landing pages publiées en{" "}
+                <strong>Depuis {S.clients.decathlon.since}.</strong> {S.clients.decathlon.landings.count} landing pages créées ou mises à jour en{" "}
                 {S.clients.decathlon.landings.year}, au {S.clients.decathlon.landings.as_of}.
               </p>
             </div>
