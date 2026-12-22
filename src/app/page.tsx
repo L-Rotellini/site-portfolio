@@ -199,7 +199,7 @@ export default async function Accueil() {
               <li className="page">
                 <ShotGroup name="wordpress" />
                 <div>
-                  <h3>Trois sites, créés ou entretenus</h3>
+                  <h3>Trois sites, refaits ou entretenus</h3>
                   <p>
                     J&apos;ai refait le site de Quai 38, un restaurant de Lille. J&apos;entretiens Les Petites
                     Expériences et Les Petites Jambes, sous WordPress, pour leur propriétaire : mises à jour,

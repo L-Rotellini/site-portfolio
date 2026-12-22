@@ -240,8 +240,8 @@ export default async function Ceder() {
                   <h3>Des sites WordPress entretenus</h3>
                   <p>
                     J&apos;entretiens deux sites WordPress pour leur propriétaire : développement, mises à jour, sauvegardes,
-                    formulaires, référencement. J&apos;ai aussi refait le site de Quai 38, un restaurant de
-                    Lille.
+                    formulaires, référencement. J&apos;ai aussi refait, sans WordPress, le site de
+                    Quai 38, un restaurant de Lille.
                   </p>
                 </div>
                 <div className="page__go">
