@@ -278,11 +278,11 @@ export default function Maintenance() {
               <li className="page">
                 <ShotGroup name="wordpress" />
                 <div>
-                  <h3>Des sites WordPress créés ou entretenus</h3>
+                  <h3>Des sites WordPress entretenus</h3>
                   <p>
                     J&apos;entretiens deux sites WordPress pour leur
-                    propriétaire : mises à jour, sauvegardes, formulaires. J&apos;ai créé
-                    le site de Quai 38.
+                    propriétaire : mises à jour, sauvegardes, formulaires. J&apos;ai aussi
+                    refait le site de Quai 38, un restaurant de Lille.
                   </p>
                 </div>
                 <div className="page__go">
