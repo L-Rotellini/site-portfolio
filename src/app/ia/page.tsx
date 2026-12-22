@@ -36,7 +36,8 @@ export default function IA() {
             <div>
               <h1>Je conçois et mets en production des outils IA pour des usages métier concrets.</h1>
               <p className="lede">
-                AI Product Engineer. <a href="#produits">Voir mes produits</a>.
+                AI Product Engineer, du besoin observé chez un utilisateur à la mise en production.{" "}
+                <a href="#produits">Voir mes produits</a>.
               </p>
             </div>
             <Card role={`${S.person.roles.ia}, à ${S.person.city}`} cta="Me contacter" />
@@ -69,6 +70,10 @@ export default function IA() {
                   <p>
                     Une application web pour mobile qui transforme des photos de documents en PDF propres, prêts à
                     imprimer. Née d&apos;un besoin observé chez une utilisatrice réelle, en santé à domicile.
+                  </p>
+                  <p>
+                    On m&apos;a demandé d&apos;y stocker les données des patients. J&apos;ai refusé : l&apos;outil rend
+                    service sans devenir une base de données de santé.
                   </p>
                   <p className="proof">
                     Aucun document conservé côté serveur par DocTap : ni base, ni espace de fichiers. En mode IA,
@@ -117,6 +122,10 @@ export default function IA() {
                     Un hub de connaissance personnel : quatre agents spécialisés interrogent une base de fiches
                     commune, un routeur choisit l&apos;agent à chaque message.
                   </p>
+                  <p>
+                    Pour tenir le coût : un petit modèle aiguille les messages, et un cache évite de repayer les
+                    consignes de l&apos;agent au plein tarif à chaque appel.
+                  </p>
                   <p className="proof">
                     Les outils exposés au modèle sont incapables d&apos;écrire en base : l&apos;IA propose,
                     l&apos;écriture attend une validation humaine. Clé d&apos;API côté serveur, RLS active.
@@ -124,7 +133,7 @@ export default function IA() {
                   <p className="tags">Next.js, TypeScript, Supabase, Postgres, pgvector 512d avec index HNSW</p>
                 </div>
                 <div className="page__go">
-                  <span className="state">MVP fonctionnel, sans démo publique.</span>
+                  <span className="state">MVP fonctionnel, projet arrêté, sans démo publique.</span>
                 </div>
               </li>
             </ul>

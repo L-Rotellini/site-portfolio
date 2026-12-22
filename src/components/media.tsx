@@ -66,7 +66,7 @@ const GROUPS = {
     cls: "page__shot--stack",
     items: [
       ["/travaux/wordpress-les-petites-jambes.jpg", "Accueil du site Les Petites Jambes", 960, 600],
-      ["/travaux/wordpress-quai38-lille.jpg", "Accueil du site Quai 38, à Lille", 960, 600],
+      ["/travaux/quai38-lille.jpg", "Accueil du site Quai 38, à Lille", 960, 600],
       ["/travaux/wordpress-les-petites-experiences.jpg", "Accueil du site Les Petites Expériences", 960, 600],
     ],
   },
