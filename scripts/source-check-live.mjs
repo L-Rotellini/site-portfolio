@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 const arg = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
 const LIVE = arg("--live", "https://www.louisrotellini.fr");
 const LOCAL = arg("--local", "http://127.0.0.1:3100");
-const ROUTES = ["/", "/ia", "/accessibilite", "/maintenance-site-wordpress", "/migration-apps-atlassian-forge", "/ceder-sa-clientele-web", "/mentions-legales", "/page-qui-nexiste-pas"];
+const ROUTES = ["/", "/ia", "/accessibilite", "/maintenance-site-wordpress", "/ceder-sa-clientele-web", "/mentions-legales", "/page-qui-nexiste-pas"];
 
 async function read(page, url) {
   const r = await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });

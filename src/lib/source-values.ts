@@ -117,25 +117,6 @@ export const S = {
       "reading": "Offerte",
       "tax": "hors taxes"
     },
-    "forge": {
-      "prices": [
-        {
-          "id": "light",
-          "label": "App légère",
-          "price": "dès 3 900 €"
-        },
-        {
-          "id": "standard",
-          "label": "App standard",
-          "price": "dès 11 900 €"
-        }
-      ],
-      "reading": "Offerts",
-      "payment": "Paiement de 50 % à la signature du devis et de 50 % à la livraison",
-      "nda_years": "cinq ans",
-      "warranty_days": 30,
-      "tax": "hors taxes"
-    },
     "cession": {
       "steps": "Six étapes",
       "balance_after": "Douze mois après la signature"
@@ -147,18 +128,6 @@ export const S = {
       "micro_staff": "moins de 10 personnes",
       "micro_turnover": "au plus 2 M€ de chiffre d'affaires annuel ou de total de bilan",
       "sources": "directive (UE) 2019/882 ; Code de la consommation, article L412-13 ; fiche de la DGCCRF sur la directive Accessibilité"
-    },
-    "connect": {
-      "end_of_support": "31 janvier 2027",
-      "updates_blocked_since": "mars 2026",
-      "forge_ga": "février 2021",
-      "sources": "Atlassian, « Connect End of Support: What it means for private/custom apps », « Connect end of support: what it means for custom apps and how to migrate to Forge » et « Getting ready for Connect end of support » ; documentation Atlassian du module de migration Connect vers Forge",
-      "sources_urls": [
-        "https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/",
-        "https://www.atlassian.com/blog/developer/connect-end-of-support-what-it-means-for-custom-apps-and-how-to-migrate-to-forge",
-        "https://www.atlassian.com/blog/developer/getting-ready-for-connect-end-of-support",
-        "https://community.developer.atlassian.com/t/forge-is-now-generally-available-and-in-production/45507"
-      ]
     }
   },
   "analytics": {
