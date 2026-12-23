@@ -46,10 +46,10 @@ export const S = {
       "since_year": 2023,
       "since": "avril 2023",
       "landings": {
-        "count": 131,
+        "count": 239,
         "year": 2026,
-        "as_of": "6 novembre",
-        "source": "export ContentStack du 06/11/2026, fiche decathlon/Activité — Prestation Decathlon.md"
+        "as_of": "16 décembre",
+        "source": "relevé ContentStack de Louis du 16/12/2026 (créées ou modifiées), fiche decathlon/Activité — Prestation Decathlon.md"
       },
       "cms": "Contentstack"
     },
