@@ -57,6 +57,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Offre de migration Connect vers Forge close : page retirée le 23/12/2026.
+      {
+        source: "/migration-apps-atlassian-forge",
+        destination: "/",
+        permanent: true,
+      },
       // Refonte : le site est en français seulement. /en et ses sous-pages renvoient vers leur
       // équivalent français par une redirection temporaire (307), pour rester réversible.
       {

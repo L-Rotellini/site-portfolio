@@ -20,12 +20,6 @@ const PAGES: {
     changeFrequency: "monthly",
     lastModified: new Date("2026-12-02"),
   },
-  {
-    path: "/migration-apps-atlassian-forge",
-    priority: 0.6,
-    changeFrequency: "monthly",
-    lastModified: new Date("2026-11-20"),
-  },
   { path: "/mentions-legales", priority: 0.2, changeFrequency: "yearly" },
 ];
 

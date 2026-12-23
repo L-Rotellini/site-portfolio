@@ -1,7 +1,7 @@
 // Rend les supports de louisrotellini.fr depuis source.json et publisher.json.
 //   src/lib/source-values.ts   les faits que les pages importent (objet S), écrit en entier
 //   public/llms.txt            depuis templates/public/llms.txt, où un fait s'écrit {{chemin.du.fait}}
-// Dans une liste, un élément se nomme par son id ({{offers.forge.prices.light.price}}).
+// Dans une liste, un élément se nomme par son id ({{offers.accessibilite.prices.audit.price}}).
 //   node scripts/source-render.mjs           écrit les supports
 //   node scripts/source-render.mjs --check   échoue si un support n'est pas le rendu de la source
 import { readFileSync, writeFileSync, existsSync } from "node:fs";

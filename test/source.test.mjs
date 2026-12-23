@@ -24,9 +24,9 @@ test("chaque support rendu est égal au rendu de la source", () => {
 
 test("un fait changé dans la source change le support", () => {
   const ctx = loadContext();
-  assert.equal(lookup(ctx, "offers.forge.prices.light.price"), ctx.offers.forge.prices.find((p) => p.id === "light").price);
+  assert.equal(lookup(ctx, "offers.accessibilite.prices.audit.price"), ctx.offers.accessibilite.prices.find((p) => p.id === "audit").price);
   const values = readFileSync(join(ROOT, "src/lib/source-values.ts"), "utf8");
-  for (const v of [ctx.contact.email, ctx.publisher.siren, ctx.offers.accessibilite.prices[0].price, ctx.legal_facts.connect.end_of_support]) {
+  for (const v of [ctx.contact.email, ctx.publisher.siren, ctx.offers.accessibilite.prices[0].price, ctx.legal_facts.eaa.since]) {
     assert.ok(values.includes(JSON.stringify(v)), `${v} absent de source-values.ts`);
   }
 });
