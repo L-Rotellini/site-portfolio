@@ -85,7 +85,7 @@ export default async function Accueil() {
             media={
               <>
                 <Frame name="decathlon-calmes" sizes="(max-width: 760px) 80vw, 46vw" priority />
-                <Frame name="decathlon-calmes-telephone" sizes="(max-width: 760px) 40vw, 18vw" priority />
+                <Frame name="decathlon-calmes-telephone" sizes="(max-width: 760px) 40vw, 18vw" />
                 <Frame name="decathlon-inflator-offert" sizes="(max-width: 760px) 1px, 34vw" />
               </>
             }
@@ -131,8 +131,8 @@ export default async function Accueil() {
               <Frame name="lpe" sizes="(max-width: 760px) 84vw, 46vw" />
             }
           >
-            Des visites au Maroc. J&apos;entretiens ce site WordPress et son voisin, Les Petites Jambes : mises à jour,
-            sauvegardes, évolutions.
+            Des visites au Maroc. J&apos;entretiens ce site WordPress et son voisin, Les Petites Jambes : mises à jour
+            et évolutions.
           </Shown>
           <Shown
             size="small"

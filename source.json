@@ -165,7 +165,12 @@
     "email_provider": "Google Ireland Limited",
     "transfer_adequacy": "décision d'adéquation de la Commission européenne du 10 juillet 2023",
     "host_privacy_url": "https://vercel.com/legal/privacy-notice",
-    "linkedin_privacy_url": "https://www.linkedin.com/legal/privacy-policy"
+    "linkedin_privacy_url": "https://www.linkedin.com/legal/privacy-policy",
+    "assistant": "Claude",
+    "assistant_provider": "Anthropic",
+    "assistant_privacy_url": "https://www.anthropic.com/legal/privacy",
+    "assistant_non_user_url": "https://www.anthropic.com/legal/non-user-privacy-policy",
+    "assistant_source": "même déclaration que antwork.fr/confidentialite"
   },
   "promises": [
     {

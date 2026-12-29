@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   // (Lighthouse, robots sans JavaScript) ne trouvent pas la description.
   htmlLimitedBots: /.*/,
   images: {
+    // AVIF d'abord : captures un tiers plus légères qu'en WebP, donc plus grande image affichée plus tôt sur téléphone.
+    formats: ["image/avif", "image/webp"],
     // 384 et 512 en tête de deviceSizes : les vignettes .page__shot (268 à 348 px affichés) ont une
     // variante proche de leur taille, même si sizes contient « vw » (next/image retire alors du srcset
     // tout ce qui est sous deviceSizes[0]). 384 quitte imageSizes pour ne pas être en double.

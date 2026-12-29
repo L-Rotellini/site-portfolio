@@ -60,7 +60,7 @@ export default function IA() {
             media={
               <>
                 <Frame name="ieseg-lyceen" sizes="(max-width: 760px) 80vw, 46vw" priority />
-                <Frame name="ieseg-etudiant-tel" sizes="(max-width: 760px) 40vw, 18vw" priority />
+                <Frame name="ieseg-etudiant-tel" sizes="(max-width: 760px) 40vw, 18vw" />
                 <Frame name="ieseg-accueil" sizes="(max-width: 760px) 1px, 46vw" />
               </>
             }
