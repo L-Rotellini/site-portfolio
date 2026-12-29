@@ -10,8 +10,7 @@
   --font:var(--font-host),"Host Grotesk","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:84px}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.45;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{flex:1 0 auto}
 .top{width:100%}
@@ -61,7 +60,7 @@ h1{font-weight:500;font-size:clamp(2.625rem,7vw,7.25rem);line-height:1;letter-sp
 
 /* Fond neutre ; Decathlon garde l'aplat bleu de sa propre page, Quai 38 et Les Petites Expériences remplissent leur cadre. */
 .amb{display:block;position:relative;overflow:hidden;border-radius:var(--r);background:var(--mat);margin-top:auto}
-.fr{position:absolute;border-radius:clamp(6px,.7vw,11px);overflow:hidden;box-shadow:0 1px 2px rgba(20,20,18,.08),0 12px 32px -14px rgba(20,20,18,.28);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.fr{position:absolute;border-radius:clamp(6px,.7vw,11px);overflow:hidden;box-shadow:0 1px 2px rgba(20,20,18,.08),0 12px 32px -14px rgba(20,20,18,.28)}
 .fr img{width:100%;height:auto;display:block}
 .amb--dk,.amb--ie{aspect-ratio:1480/740;background:#3643BA}
 .amb--dm,.amb--one{height:calc(var(--w7)/1.28)}
@@ -72,7 +71,7 @@ h1{font-weight:500;font-size:clamp(2.625rem,7vw,7.25rem);line-height:1;letter-sp
 .amb--dm .fr:nth-of-type(1){left:8%;top:9%;width:74%}
 .amb--dm .fr:nth-of-type(2){right:8%;bottom:8%;width:33%;border-radius:clamp(12px,1.3vw,22px)}
 .amb--one .fr,.amb--lpe .fr{inset:0;border-radius:0;box-shadow:none}
-.amb--one .fr img,.amb--lpe .fr img,.amb--q3 .fr img,.amb--t3 .fr img{height:100%;object-fit:cover;object-position:50% 0;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.amb--one .fr img,.amb--lpe .fr img,.amb--q3 .fr img,.amb--t3 .fr img{height:100%;object-fit:cover;object-position:50% 0}
 .amb--tel .fr{width:40%;border-radius:clamp(14px,1.5vw,24px)}
 .amb--tel .fr:nth-of-type(1){left:7.5%;top:9%}
 .amb--tel .fr:nth-of-type(2){right:7.5%;top:20%}
@@ -108,11 +107,6 @@ h1{font-weight:500;font-size:clamp(2.625rem,7vw,7.25rem);line-height:1;letter-sp
 .sh--third p{order:3;margin-top:16px}
 .sh--third .sh__go{order:4;margin-top:4px}
 
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-.sh:hover .fr{translate:0 -8px}
-.sh:hover :is(.amb--one,.amb--lpe,.amb--q3,.amb--t3) .fr{translate:none}
-.sh:hover :is(.amb--one,.amb--lpe,.amb--q3,.amb--t3) .fr img{scale:1.025}
-}
 
 .sec{padding-top:clamp(88px,11vw,176px)}
 .sec:last-child{padding-bottom:clamp(88px,11vw,176px)}
