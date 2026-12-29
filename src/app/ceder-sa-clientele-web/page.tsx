@@ -1,17 +1,16 @@
 import { headers } from "next/headers";
-import Link from "next/link";
-import { Footer, Header } from "@/components/Chrome";
-import { Card, Logo, Shot, ShotGroup } from "@/components/media";
-import { EMAIL, PERSON_ID, SITE_URL, jsonLd, mailto, pageMetadata } from "@/lib/site";
+import { Hero, Page, Rows } from "@/components/page";
+import { Frame, Shown } from "@/components/work";
+import { PERSON_ID, SITE_URL, jsonLd, pageMetadata } from "@/lib/site";
 import { S } from "@/lib/source-values";
 
-// Prototype : docs/refonte/prototype/Ceder.html
 // Page hors menu : la marque de l'en-tête pointe vers la page elle-même, pas vers l'accueil.
 const PATH = "/ceder-sa-clientele-web";
+const SUBJECT = "Cession de clientèle web";
 const PAGE_URL = `${SITE_URL}${PATH}`;
 
 const DESCRIPTION =
-  "Retraite, ralentissement ou changement de métier : vos clients gardent un interlocuteur pour leur site, et vous êtes payé pour la clientèle que vous avez construite.";
+  "Vous arrêtez ou vous ralentissez : je rachète votre clientèle de maintenance et d'hébergement. Vos clients gardent un interlocuteur, et vous êtes payé pour ce que vous avez construit.";
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -19,22 +18,41 @@ export const metadata = pageMetadata({
   description: DESCRIPTION,
 });
 
+const DK = S.clients.decathlon;
+const DM = S.clients.damart;
+
 const FAQ = [
   [
-    "Combien vaut ma clientèle ?",
-    "Cela dépend surtout de ce qui revient chaque année (maintenance, hébergement), de l'ancienneté de vos clients et de l'état de leurs sites. Je ne donne pas de chiffre à l'aveugle : je fais ma proposition après avoir vu les contrats.",
+    "Combien vaut ma clientèle\u00a0?",
+    "Je pars de ce que vos clients paient chaque année pour la maintenance et l'hébergement, moins ce que leurs sites coûtent. L'ancienneté des clients et l'état des sites comptent aussi. Je fais ma proposition après avoir vu les contrats, et je vous montre le calcul.",
   ],
   [
-    "Mes clients doivent-ils être d'accord ?",
-    "Oui, chacun. Votre message le leur demande, et leur réponse écrite vaut accord. C'est pourquoi le message vient de vous : un client qui connaît son prestataire depuis des années suit plus volontiers celui que ce prestataire lui recommande.",
+    "Et si un client refuse, ou ne répond pas\u00a0?",
+    "Aucun client n'est transféré sans avoir dit oui. Celui qui refuse reste avec vous ou va ailleurs, avec ses accès, et son prix est retiré du total. Celui qui ne répond pas, on le relance\u00a0: une réponse à votre courriel suffit.",
   ],
   [
-    "Mes sites sont anciens, est-ce un problème ?",
-    "Pas en soi. Je regarde l'état de chaque site avant la proposition. Un site ancien qui fonctionne continue d'être maintenu ; une mise à niveau se propose quand le client la demande, après la transition ; avant, seulement si la sécurité l'exige.",
+    "Et si un client part dans l'année\u00a0?",
+    "L'accord dit à l'avance quels départs réduisent le solde, et lesquels non. Vous le lisez avant de signer.",
   ],
   [
-    "Je veux continuer encore un peu, est-ce possible ?",
-    "Oui. On peut préparer la reprise des mois à l'avance, ou commencer par une partie de vos clients.",
+    "Qui va s'occuper de mes clients\u00a0?",
+    "Moi. Je suis développeur web, avec une dizaine d'années de métier. Je rachète pour mon propre compte et je reste leur interlocuteur\u00a0; je ne mets pas en relation vendeurs et acheteurs.",
+  ],
+  [
+    "Mes sites sont anciens, est-ce un problème\u00a0?",
+    "Pas en soi. Je regarde l'état de chaque site avant la proposition. Un site ancien qui fonctionne continue d'être maintenu\u00a0; une mise à niveau se propose quand le client la demande, après la transition\u00a0; avant, seulement si la sécurité l'exige.",
+  ],
+  [
+    "Mes clients ont déjà payé leur année, comment fait-on\u00a0?",
+    "L'année déjà payée se partage entre vous et moi, selon la date du relais. C'est écrit dans l'accord, comme la date à partir de laquelle je m'occupe de chaque site.",
+  ],
+  [
+    "Puis-je faire relire l'accord\u00a0?",
+    "Oui, par votre expert-comptable ou votre avocat, avant de signer.",
+  ],
+  [
+    "Je veux continuer encore un peu, est-ce possible\u00a0?",
+    "Oui. On peut préparer le relais des mois à l'avance, ou commencer par une partie de vos clients.",
   ],
   [
     "Je ne suis pas encore décidé.",
@@ -82,249 +100,184 @@ export default async function Ceder() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: jsonLd(serviceLd) }}
-      />
-      <Header brandHref={PATH} brandLabel="Louis Rotellini">
-        <a className="hide-s" href="#etapes">
-          Comment se passe une reprise
-        </a>
-        <a className="btn btn--s" href="#contact">
-          Parler de ma cession
-        </a>
-      </Header>
+    <Page
+      brand={["Louis Rotellini", PATH]}
+      nav={[
+        ["Comment ça se passe", "#etapes"],
+        ["Vos questions", "#questions"],
+        ["Contact", "#contact"],
+      ]}
+      subject={SUBJECT}
+      contact={
+        <>
+          <h2>Parlons-en, sans nommer personne.</h2>
+          <p>
+            Quelques lignes suffisent, et un premier échange n&apos;engage à rien. Vous préférez le téléphone&nbsp;?
+            Laissez-moi votre numéro, je vous appelle.
+          </p>
+          <ul>
+            <li>Combien de clients et de sites, à peu près</li>
+            <li>Avec quoi les sites sont faits</li>
+            <li>Quand vous aimeriez arrêter ou lever le pied</li>
+          </ul>
+        </>
+      }
+      links={[
+        ["louisrotellini.fr", "/"],
+        ["Mentions légales et confidentialité", "/mentions-legales"],
+      ]}
+    >
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLd(serviceLd) }} />
+      <Hero
+        title={<>Vous passez la main&nbsp;? Je&nbsp;prends le relais auprès de vos clients.</>}
+        cta="Parler de ma cession"
+      >
+        Vous êtes prestataire web, et vous arrêtez ou vous ralentissez. Je suis Louis, développeur web à{" "}
+        {S.person.city}. Je travaille pour {DK.name} et {DM.name}, et je rachète votre clientèle de maintenance et
+        d&apos;hébergement. Vos clients gardent un interlocuteur, et vous êtes payé pour ce que vous avez construit.
+      </Hero>
 
-      <main id="contenu">
-        <div className="hero">
-          <div className="wrap hero__in">
-            <div>
-              <h1>Vous arrêtez votre activité web ? Je reprends vos clients et leurs sites.</h1>
-              <p className="lede">
-                Retraite, ralentissement ou changement de métier : vos clients gardent un interlocuteur pour leur site,
-                et vous êtes payé pour la clientèle que vous avez construite.
+      <section className="show" aria-labelledby="t-qui">
+        <h2 id="t-qui">De Decathlon au restaurant du coin, ils me confient leurs pages et leurs sites.</h2>
+        <div className="grid">
+          <Shown
+            size="large"
+            name={`${DK.name}, depuis ${DK.since_year}`}
+            links={[
+              ["Heures calmes", "https://www.decathlon.fr/lp/i/heures-calmes"],
+              ["Rappels produits", "https://www.decathlon.fr/lp/i/rappels-produits"],
+            ]}
+            note="Visuel : ma maquette"
+            kind="dk7"
+            media={
+              <>
+                <Frame name="decathlon-calmes" sizes="(max-width: 760px) 76vw, 38vw" priority />
+                <Frame name="decathlon-calmes-telephone" sizes="(max-width: 760px) 34vw, 16vw" priority />
+              </>
+            }
+          >
+            Les pages de ses services et de ses opérations&nbsp;: {DK.published.count} publiées en {DK.published.year}.
+          </Shown>
+          <Shown
+            size="small"
+            name={`${DM.name}, depuis ${DM.since_year}`}
+            links={[
+              ["Belgique", "https://www.damart.be/fr_be"],
+              ["Luxembourg", "https://www.damart.lu/"],
+            ]}
+            kind="dm"
+            media={
+              <>
+                <Frame name="damart-fr" sizes="(max-width: 760px) 70vw, 30vw" />
+                <Frame name="damart-nl-tel" sizes="(max-width: 760px) 34vw, 14vw" />
+              </>
+            }
+          >
+            La page d&apos;accueil de chaque campagne, que je monte pour {DM.markets} et en {DM.languages}.
+          </Shown>
+          <Shown
+            size="third"
+            name={"Quai\u00a038"}
+            links={[["Ouvrir le site", "https://quai38-lille.fr/"]]}
+            kind="t3"
+            media={<Frame name="quai38-accueil" sizes="(max-width: 760px) 92vw, 31vw" />}
+          >
+            Un restaurant de Lille. J&apos;ai refait son site en gardant son identité.
+          </Shown>
+          <Shown
+            size="third"
+            name="Les Petites Expériences"
+            links={[["Ouvrir le site", "https://www.lespetitesexperiences.com"]]}
+            kind="t3"
+            media={<Frame name="lpe" sizes="(max-width: 760px) 92vw, 31vw" />}
+          >
+            Un site WordPress que j&apos;entretiens&nbsp;: mises à jour, sauvegardes, évolutions.
+          </Shown>
+          <Shown
+            size="third"
+            name="Les Petites Jambes"
+            links={[["Ouvrir le site", "https://www.lespetitesjambes.com"]]}
+            kind="t3"
+            media={<Frame name="lpj" sizes="(max-width: 760px) 92vw, 31vw" />}
+          >
+            L&apos;autre site WordPress du même propriétaire, avec le même suivi.
+          </Shown>
+        </div>
+      </section>
+
+      <Rows
+        id="etapes"
+        steps
+        title="Vos clients ne savent rien tant que l’accord n’est pas signé."
+        rows={[
+          [
+            "On se parle",
+            "Vous me décrivez vos clients sans les nommer. Avant de voir vos contrats, je signe un engagement de confidentialité.",
+          ],
+          [
+            "Je vous fais une proposition écrite",
+            "Un prix, son calcul et un calendrier. Si je ne peux pas reprendre, je vous le dis.",
+          ],
+          ["On signe un accord", "Le prix de chaque client, le calcul du solde et les dates, noir sur blanc."],
+          ["Vous prévenez vos clients", "Le message vient de vous. Chacun donne son accord en y répondant."],
+          [
+            "On signe l’acte de cession",
+            <div key="acte">
+              <p>
+                Je reprends les accès un par un. Votre nom reste visible pendant la transition, et vous restez joignable
+                le temps prévu dans l&apos;accord.
               </p>
-            </div>
-            <Card role={`${S.person.roles.cession}, à ${S.person.city}`} cta="Parler de ma cession" />
-          </div>
-        </div>
-
-        <div className="strip">
-          <div className="wrap strip__in strip__in--wide">
-            <span>À partir d&apos;un seul client</span>
-            <span>WordPress, Divi, Elementor</span>
-            <span>Prix payé en deux temps</span>
-            <span>Premier échange confidentiel</span>
-          </div>
-        </div>
-
-        <section aria-labelledby="t-quoi">
-          <div className="wrap">
-            <h2 id="t-quoi">Ce que je reprends : ce qui fait tourner les sites de vos clients.</h2>
-            <p className="intro">
-              Vous n&apos;avez pas besoin d&apos;un gros portefeuille. Un seul contrat de maintenance, quelques sites
-              hébergés, ou seulement la partie maintenance si vous gardez la création : tout se discute.
-            </p>
-            <ul className="rows">
-              <li className="row">
-                <h3>La maintenance des sites</h3>
-                <div>
-                  <p>Mises à jour, sauvegardes, sécurité, petites modifications demandées par vos clients.</p>
-                </div>
-              </li>
-              <li className="row">
-                <h3>L&apos;hébergement et les noms de domaine</h3>
-                <div>
-                  <p>
-                    Je reprends le compte ou je migre, selon ce qui est le plus simple pour chaque client. Chez OVH,
-                    o2switch, Ionos ou ailleurs.
-                  </p>
-                </div>
-              </li>
-              <li className="row">
-                <h3>Les contrats en cours</h3>
-                <div>
-                  <p>Repris tels qu&apos;ils ont été signés ; leurs conditions se voient ensemble avant toute proposition.</p>
-                </div>
-              </li>
-              <li className="row">
-                <h3>Les sites WordPress</h3>
-                <div>
-                  <p>
-                    Quel que soit le constructeur : Divi, Elementor, Gutenberg, thème sur mesure. Les autres
-                    technologies s&apos;étudient au cas par cas.
-                  </p>
-                </div>
-              </li>
-            </ul>
-            <p className="note">Je reprends des contrats et des sites, pas de salariés ni de local.</p>
-          </div>
-        </section>
-
-        <section className="how" id="etapes" aria-labelledby="t-etapes">
-          <div className="wrap">
-            <h2 id="t-etapes">{S.offers.cession.steps}, sur un calendrier fixé ensemble.</h2>
-            <ol className="steps steps--n">
-              <li>
-                <h3>Un premier échange, confidentiel</h3>
-                <p>Vous me décrivez vos clients, leurs sites, leurs contrats et votre calendrier.</p>
-              </li>
-              <li>
-                <h3>Une proposition écrite</h3>
-                <p>
-                  Après avoir vu les contrats et les sites, et si la reprise me paraît possible : un prix et le
-                  calendrier de la transition.
-                </p>
-              </li>
-              <li>
-                <h3>Vous présentez la suite</h3>
-                <p>
-                  Chaque client reçoit un message de votre part et donne son accord par écrit. C&apos;est votre parole
-                  qui compte pour lui.
-                </p>
-              </li>
-              <li>
-                <h3>La signature</h3>
-                <p>L&apos;acte de cession est signé.</p>
-                <span className="paid">1re partie du prix versée</span>
-              </li>
-              <li>
-                <h3>La transition</h3>
-                <p>
-                  Je reprends les accès un par un, en m&apos;assurant que tout fonctionne ; vous restez joignable
-                  pendant une période fixée ensemble.
-                </p>
-              </li>
-              <li>
-                <h3>Le solde du prix</h3>
-                <p>{S.offers.cession.balance_after}, selon les clients restés.</p>
-                <span className="paid">Solde versé</span>
-              </li>
-            </ol>
-            <p className="note">Rien n&apos;est dit à vos clients tant que vous ne l&apos;avez pas décidé.</p>
-          </div>
-        </section>
-
-        <section aria-labelledby="t-qui">
-          <div className="wrap">
-            <h2 id="t-qui">Une personne, pas une plateforme.</h2>
-            <p className="intro">
-              Une dizaine d&apos;années de web. Je reprends vos clients moi-même et je reste leur interlocuteur. Je
-              rachète pour mon propre compte ; je ne mets pas en relation vendeurs et acheteurs.
-            </p>
-            <ul className="pages">
-              <li className="page">
-                <ShotGroup name="extensions" />
-                <div>
-                  <h3>Deux extensions WordPress publiées</h3>
-                  <p>
-                    Sur l&apos;annuaire officiel wordpress.org, sous la marque Antwork. Vous pouvez les installer et
-                    lire leur code.
-                  </p>
-                </div>
-                <div className="page__go">
-                  <a className="open" href="https://wordpress.org/plugins/antwork-field-editor/">
-                    Antwork Field Editor
-                  </a>
-                  <a className="open" href="https://wordpress.org/plugins/antwork-field-code/">
-                    Antwork Field Code
-                  </a>
-                  <span className="host">wordpress.org</span>
-                </div>
-              </li>
-              <li className="page">
-                <ShotGroup name="wordpress" />
-                <div>
-                  <h3>Des sites WordPress entretenus</h3>
-                  <p>
-                    J&apos;entretiens deux sites WordPress pour leur propriétaire : développement, mises à jour, sauvegardes,
-                    formulaires, référencement. J&apos;ai aussi refait, sans WordPress, le site de
-                    Quai 38, un restaurant de Lille.
-                  </p>
-                </div>
-                <div className="page__go">
-                  <a className="open" rel="nofollow" href="https://quai38-lille.fr/">
-                    Quai 38, Lille
-                  </a>
-                  <a className="open" rel="nofollow" href="https://www.lespetitesexperiences.com">
-                    Les Petites Expériences
-                  </a>
-                  <a className="open" rel="nofollow" href="https://www.lespetitesjambes.com">
-                    Les Petites Jambes
-                  </a>
-                </div>
-              </li>
-              <li className="page">
-                <Shot src="/travaux/damart-be-fetes-fr.jpg" alt="Capture de la page d'accueil de Damart Belgique" />
-                <div>
-                  <h3>Plusieurs CMS, pour des enseignes</h3>
-                  <p>
-                    J&apos;ai intégré et développé sur WordPress, et sur {S.clients.damart.cms} pour{" "}
-                    {S.clients.damart.name}, et sur {S.clients.decathlon.cms} pour {S.clients.decathlon.name}.
-                  </p>
-                </div>
-                <div className="page__go">
-                  <Link className="open" href="/">
-                    Voir ces pages
-                  </Link>
-                  <span className="host">louisrotellini.fr</span>
-                </div>
-              </li>
-            </ul>
-            <div className="others">
-              <p>Des enseignes pour lesquelles je travaille ou j&apos;ai travaillé, en missions freelance.</p>
-              <div className="others__row">
-                <Logo name="decathlon" />
-                <Logo name="damart" />
-                <Logo name="blancheporte" />
-                <Logo name="promod" />
-                <Logo name="disneyland-paris" className="tall" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="alt" aria-labelledby="t-faq">
-          <div className="wrap">
-            <h2 id="t-faq" className="h2gap">
-              Ce qu&apos;on me demande avant de se lancer.
-            </h2>
-            <div className="faq">
-              {FAQ.map(([q, a]) => (
-                <details key={q}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="contact" id="contact" aria-labelledby="t-contact">
-          <div className="wrap">
-            <h2 id="t-contact">Parlons de vos clients.</h2>
-            <p>Écrivez-moi en quelques lignes : un premier échange n&apos;engage à rien.</p>
-            <ul>
-              <li>Le nombre de sites et de clients</li>
-              <li>La technologie</li>
-              <li>L&apos;hébergeur</li>
-              <li>L&apos;échéance que vous avez en tête</li>
-            </ul>
-            <a className="bigmail" href={mailto("Cession de clientèle web")}>
-              {EMAIL}
-            </a>
-          </div>
-        </section>
-      </main>
-
-      <Footer
-        links={[
-          { href: "/", label: "louisrotellini.fr" },
-          { href: "/mentions-legales", label: "Mentions légales et confidentialité" },
+              <strong>Premier versement</strong>
+            </div>,
+          ],
+          [
+            "Un an après, on fait le compte",
+            <div key="compte">
+              <p>Le solde est calculé sur les clients qui sont encore là.</p>
+              <strong>Second versement</strong>
+            </div>,
+          ],
         ]}
-      />
-    </>
+      >
+        <p className="note">
+          Par exemple&nbsp;: dix clients disent oui, puis l&apos;un d&apos;eux part dans l&apos;année. Le premier versement
+          est calculé sur dix clients, le second sur neuf.
+        </p>
+      </Rows>
+
+      <Rows
+        id="reprise"
+        title="Je reprends à partir d’un seul client."
+        rows={[
+          ["La maintenance", "Mises à jour, sauvegardes, sécurité, petites modifications demandées par vos clients."],
+          [
+            "L’hébergement et les domaines",
+            "Le compte reste où il est, ou je déplace le site, selon ce qui est le plus simple pour le client.",
+          ],
+          [
+            "Les contrats, ou la facture annuelle",
+            "Repris tels qu'ils sont, même sans contrat signé. On regarde leurs conditions ensemble avant ma proposition.",
+          ],
+          [
+            "Les sites WordPress, récents ou anciens",
+            "Divi, Elementor, Gutenberg ou thème sur mesure. Pour un site fait autrement, je vous dis avant la proposition si je peux le reprendre.",
+          ],
+        ]}
+      >
+        <p className="note">Je ne reprends ni salariés ni local.</p>
+      </Rows>
+
+      <section className="sec faq" id="questions" aria-labelledby="t-questions">
+        <h2 id="t-questions">Vos questions avant de vous lancer.</h2>
+        <div>
+          {FAQ.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </Page>
   );
 }

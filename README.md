@@ -1,6 +1,6 @@
 # 🧑‍💻 Portfolio – Louis ROTELLINI
 
-> Le site de Louis Rotellini, en français : six pages portées du prototype de `docs/refonte/` (la note de cadrage fait foi).
+> Le site de Louis Rotellini, en français : quatre pages, un seul dessin : du texte sans boîte sur fond clair, la couleur ne vient que du travail montré (`docs/refonte/` garde le premier prototype, pour mémoire).
 
 ---
 
@@ -8,8 +8,8 @@
 
 - [Next.js](https://nextjs.org) 15 – App Router, une route par page, CSP à nonce dans `src/middleware.ts`
 - [React](https://react.dev) 19
-- Une seule feuille de style, `src/app/site.css`, reprise du prototype
-- Bricolage Grotesque auto-hébergée par `next/font`
+- Une seule feuille de style, `src/app/site.css` ; blocs communs dans `src/components/page.tsx` (coque, premier écran, lignes), `work.tsx` (projets, produits) et `shots.tsx` (écrans)
+- Host Grotesk auto-hébergée par `next/font`
 
 ---
 
@@ -52,16 +52,14 @@ Puis ouvre http://localhost:3000 dans ton navigateur 🚀
 
 ## 🌟 Pages
 
-| Route | Prototype |
+| Route | Pour qui |
 | --- | --- |
-| `/` | `Accueil.html` |
-| `/ia` | `IA.html` |
-| `/accessibilite` | `Accessibilite.html` |
-| `/maintenance-site-wordpress` | `Maintenance.html` |
-| `/ceder-sa-clientele-web` | `Ceder.html` |
-| `/mentions-legales` | `Mentions-legales.html` |
+| `/` | clients : réalisations, produits, ce que Louis fait |
+| `/ia` | recruteurs : projets, produits, méthode, parcours |
+| `/ceder-sa-clientele-web` | prestataires qui cèdent leur clientèle |
+| `/mentions-legales` | mentions légales et confidentialité |
 
-`/en` et ses sous-pages redirigent (307) vers leur équivalent français. Le téléphone n'apparaît que sur `/mentions-legales` (obligation légale) ; `/maintenance-site-wordpress` propose à la place un bouton « Demander à être rappelé » qui ouvre un mail.
+`/en` et ses sous-pages redirigent (307) vers leur équivalent français. Le téléphone n'apparaît que sur `/mentions-legales` (obligation légale). `/maintenance-site-wordpress` redirige vers antwork.fr/maintenance et `/accessibilite` vers l'accueil.
 
 ---
 

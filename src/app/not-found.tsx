@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Footer, Header } from "@/components/Chrome";
+import { Page } from "@/components/page";
 
-// Page 404 : absente du prototype, réduite au strict nécessaire dans le style commun.
 export const metadata = {
   title: { absolute: "Page introuvable · Louis Rotellini" },
   description: "Cette page n'existe pas sur louisrotellini.fr.",
@@ -9,23 +8,23 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <>
-      <Header brandHref="/" brandLabel="Louis Rotellini, accueil">
-        <Link className="btn btn--s" href="/#contact">
-          Me contacter
-        </Link>
-      </Header>
-      <main id="contenu">
-        <section className="legal">
-          <div className="wrap">
-            <h1>Page introuvable.</h1>
-            <p className="intro">
-              <Link href="/">Retour à l&apos;accueil</Link>
-            </p>
-          </div>
-        </section>
-      </main>
-      <Footer links={[{ href: "/mentions-legales", label: "Mentions légales et confidentialité" }]} />
-    </>
+    <Page
+      nav={[
+        ["Accueil", "/"],
+        ["Contact", "#contact"],
+      ]}
+      contact={<h2>Vous cherchiez quelque chose&nbsp;? Écrivez‑moi.</h2>}
+      links={[["Mentions légales et confidentialité", "/mentions-legales"]]}
+    >
+      <div className="hero">
+        <h1>Page introuvable.</h1>
+        <div className="me">
+          <p>Cette page n&apos;existe pas, ou plus.</p>
+          <Link className="btn" href="/">
+            Retour à l&apos;accueil
+          </Link>
+        </div>
+      </div>
+    </Page>
   );
 }
