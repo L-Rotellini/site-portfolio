@@ -7,9 +7,8 @@ Site en français.
 ## Pages
 
 - [Accueil](https://www.louisrotellini.fr/): réalisations et façon de travailler, du premier brief à la mise en ligne.
-- [Céder sa clientèle web](https://www.louisrotellini.fr/ceder-sa-clientele-web): pour un prestataire web qui part à la retraite, ralentit ou change de métier ; Louis reprend ses clients et leurs sites (WordPress, Divi, Elementor), à partir d’un seul client, prix payé en deux temps, premier échange confidentiel.
-- [Outils IA](https://www.louisrotellini.fr/ia): conception et mise en production d’outils IA pour des usages métier concrets (DocTap en production, RelancIA, Horizon).
-- [Accessibilité des sites marchands](https://www.louisrotellini.fr/accessibilite): correction des gabarits d’un site marchand au forfait ; lecture d’un audit existant et chiffrage sans frais.
+- [Céder sa clientèle web](https://www.louisrotellini.fr/ceder-sa-clientele-web): pour un prestataire web qui arrête ou ralentit ; Louis rachète sa clientèle de maintenance et d’hébergement (WordPress, Divi, Elementor), à partir d’un seul client ; accord signé avant que les clients soient prévenus, prix payé en deux versements, le second selon les clients restés.
+- [Produits web et IA](https://www.louisrotellini.fr/ia): pour les recruteurs, cinq projets en ligne (IÉSEG, Decathlon, Damart, DocTap, Quai 38), ses propres produits, sa méthode et son parcours.
 
 ## Optional
 

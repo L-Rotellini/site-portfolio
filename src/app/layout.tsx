@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { PERSON_ID, SITE_URL, WEBSITE_ID, jsonLd } from "@/lib/site";
 import "./site.css";
 
-// Police auto-hébergée par next/font : la CSP du middleware (font-src 'self') interdit le
-// lien Google Fonts du prototype. Même famille et mêmes axes (opsz, wght) que le prototype.
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
+// Police auto-hébergée par next/font : la CSP du middleware (font-src 'self') interdit un lien Google Fonts.
+const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#FCFCFA",
 };
 
 export const metadata: Metadata = {
@@ -63,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="fr" className={bricolage.variable}>
+    <html lang="fr" className={host.variable}>
       <body>
         <script
           type="application/ld+json"

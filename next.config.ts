@@ -63,6 +63,17 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Pages d'offre retirées (Louis, 29/12/2026) : les offres vivent sur antwork.fr, ce site parle de la personne.
+      {
+        source: "/maintenance-site-wordpress",
+        destination: "https://antwork.fr/maintenance",
+        permanent: true,
+      },
+      {
+        source: "/accessibilite",
+        destination: "/",
+        permanent: true,
+      },
       // Refonte : le site est en français seulement. /en et ses sous-pages renvoient vers leur
       // équivalent français par une redirection temporaire (307), pour rester réversible.
       {

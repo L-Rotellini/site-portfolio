@@ -45,11 +45,10 @@ export const S = {
       "name": "Decathlon",
       "since_year": 2023,
       "since": "avril 2023",
-      "landings": {
-        "count": 239,
+      "published": {
+        "count": 134,
         "year": 2026,
-        "as_of": "16 décembre",
-        "source": "relevé ContentStack de Louis du 16/12/2026 (créées ou modifiées), fiche decathlon/Activité — Prestation Decathlon.md"
+        "source": "exports ContentStack de Louis du 28/12/2026 : pages publiées en production, page de test exclue (fiche decathlon/Activité — Prestation Decathlon.md)"
       },
       "cms": "Contentstack"
     },
@@ -81,6 +80,14 @@ export const S = {
       "count": "Deux",
       "field_editor": "https://wordpress.org/plugins/antwork-field-editor/",
       "field_code": "https://wordpress.org/plugins/antwork-field-code/"
+    },
+    "antwork": {
+      "count": 6,
+      "size_chart": "https://apps.shopify.com/antwork-size-chart-size-guide",
+      "picture_set": "https://www.figma.com/community/plugin/1695073081082450518",
+      "tracing_paper": "https://chromewebstore.google.com/detail/tracing-paper-pixel-perfe/lpkdnchbgenihbnieoagldolkpnkeoon",
+      "glass_headers": "https://chromewebstore.google.com/detail/glass-headers-modify-http/gmdkndkjchngmfgccnhbibdfdpaflhbo",
+      "source": "produits publiés au 29/12/2026 : Size Chart, Field Editor, Field Code, Picture Set, Tracing Paper, Glass Headers"
     }
   },
   "offers": {
@@ -119,7 +126,7 @@ export const S = {
     },
     "cession": {
       "steps": "Six étapes",
-      "balance_after": "Douze mois après la signature"
+      "balance_after": "Douze mois après l'acte de cession"
     }
   },
   "legal_facts": {

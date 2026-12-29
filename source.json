@@ -45,11 +45,10 @@
       "name": "Decathlon",
       "since_year": 2023,
       "since": "avril 2023",
-      "landings": {
-        "count": 239,
+      "published": {
+        "count": 134,
         "year": 2026,
-        "as_of": "16 décembre",
-        "source": "relevé ContentStack de Louis du 16/12/2026 (créées ou modifiées), fiche decathlon/Activité — Prestation Decathlon.md"
+        "source": "exports ContentStack de Louis du 28/12/2026 : pages publiées en production, page de test exclue (fiche decathlon/Activité — Prestation Decathlon.md)"
       },
       "cms": "Contentstack"
     },
@@ -81,6 +80,14 @@
       "count": "Deux",
       "field_editor": "https://wordpress.org/plugins/antwork-field-editor/",
       "field_code": "https://wordpress.org/plugins/antwork-field-code/"
+    },
+    "antwork": {
+      "count": 6,
+      "size_chart": "https://apps.shopify.com/antwork-size-chart-size-guide",
+      "picture_set": "https://www.figma.com/community/plugin/1695073081082450518",
+      "tracing_paper": "https://chromewebstore.google.com/detail/tracing-paper-pixel-perfe/lpkdnchbgenihbnieoagldolkpnkeoon",
+      "glass_headers": "https://chromewebstore.google.com/detail/glass-headers-modify-http/gmdkndkjchngmfgccnhbibdfdpaflhbo",
+      "source": "produits publiés au 29/12/2026 : Size Chart, Field Editor, Field Code, Picture Set, Tracing Paper, Glass Headers"
     }
   },
   "offers": {
@@ -119,7 +126,7 @@
     },
     "cession": {
       "steps": "Six étapes",
-      "balance_after": "Douze mois après la signature"
+      "balance_after": "Douze mois après l'acte de cession"
     }
   },
   "legal_facts": {
@@ -162,48 +169,6 @@
   },
   "promises": [
     {
-      "id": "fixed-prices",
-      "text": {
-        "fr": "Prix fixes, annoncés avant de commencer"
-      },
-      "words": {
-        "fr": [
-          "prix fixes",
-          "prix ferme"
-        ]
-      },
-      "proof": {
-        "kind": "decision",
-        "ref": "offres de Louis : grille de /accessibilite"
-      },
-      "review_by": "2027-06-12",
-      "cited_in": [
-        "/accessibilite"
-      ]
-    },
-    {
-      "id": "free-reading",
-      "text": {
-        "fr": "Lecture d'un audit ou du code, et devis, sans frais"
-      },
-      "words": {
-        "fr": [
-          "sans frais",
-          "gratuit",
-          "offerte",
-          "offerts"
-        ]
-      },
-      "proof": {
-        "kind": "decision",
-        "ref": "offres de Louis"
-      },
-      "review_by": "2027-06-12",
-      "cited_in": [
-        "/accessibilite"
-      ]
-    },
-    {
       "id": "no-server-storage-doctap",
       "text": {
         "fr": "Aucun document conservé côté serveur par DocTap"
@@ -220,25 +185,6 @@
       "review_by": "2027-06-12",
       "cited_in": [
         "/ia"
-      ]
-    },
-    {
-      "id": "backup-first",
-      "text": {
-        "fr": "Sauvegarde complète avant toute intervention"
-      },
-      "words": {
-        "fr": [
-          "sauvegarde avant toute intervention"
-        ]
-      },
-      "proof": {
-        "kind": "decision",
-        "ref": "offre de maintenance de Louis"
-      },
-      "review_by": "2027-06-12",
-      "cited_in": [
-        "/maintenance-site-wordpress"
       ]
     },
     {

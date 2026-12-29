@@ -1,7 +1,7 @@
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
 
 // Image de partage : le titre de la page (son h1).
-const TITLE = "Je conçois et mets en production des outils IA pour des usages métier concrets.";
+const TITLE = "Je conçois des produits web et IA, et je les mets en production.";
 
 export const alt = TITLE;
 export const size = ogSize;

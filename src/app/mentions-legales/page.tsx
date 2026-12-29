@@ -1,9 +1,7 @@
-import Link from "next/link";
-import { Footer, Header } from "@/components/Chrome";
+import { Page } from "@/components/page";
 import { EMAIL, mailto, pageMetadata } from "@/lib/site";
 import { S } from "@/lib/source-values";
 
-// Prototype : docs/refonte/prototype/Mentions-legales.html
 // Seule page où le téléphone apparaît en clair (obligation légale). Mentions légales et politique de
 // confidentialité du site : les faits viennent de source.json et publisher.json (objet S).
 export const metadata = pageMetadata({
@@ -15,55 +13,68 @@ export const metadata = pageMetadata({
 
 export default function MentionsLegales() {
   return (
-    <>
-      <Header brandHref="/" brandLabel="Louis Rotellini, accueil">
-        <Link className="btn btn--s" href="/#contact">
-          Me contacter
-        </Link>
-      </Header>
-      <main id="contenu">
-        <section className="legal">
-          <div className="wrap">
-            <h1>Mentions légales et confidentialité.</h1>
-            <p className="intro">
-              Informations légales relatives au site louisrotellini.fr, conformément à la loi pour la confiance dans
-              l&apos;économie numérique, et traitement de vos données personnelles.
-            </p>
-            <h2>Éditeur</h2>
+    <Page
+      nav={[
+        ["Accueil", "/"],
+        ["Contact", "/#contact"],
+      ]}
+      links={[["Accueil", "/"]]}
+    >
+      <div className="legal">
+        <h1>Mentions légales et confidentialité.</h1>
+        <p className="intro">
+          Informations légales relatives au site louisrotellini.fr, conformément à la loi pour la confiance dans
+          l&apos;économie numérique, et traitement de vos données personnelles.
+        </p>
+        <div className="legal__sec">
+          <h2>Éditeur</h2>
+          <div>
             <p>{S.person.name}, entrepreneur individuel (EI).</p>
             <ul>
-              <li>SIREN : {S.publisher.siren}</li>
-              <li>Numéro de TVA intracommunautaire : {S.publisher.vat_number}</li>
-              <li>Adresse : {S.publisher.address}</li>
-              <li>Téléphone : {S.publisher.phone}</li>
-              <li>Directeur de la publication : {S.publisher.publication_director}</li>
+              <li>SIREN : {S.publisher.siren}</li>
+              <li>Numéro de TVA intracommunautaire : {S.publisher.vat_number}</li>
+              <li>Adresse : {S.publisher.address}</li>
+              <li>Téléphone : {S.publisher.phone}</li>
+              <li>Directeur de la publication : {S.publisher.publication_director}</li>
               <li>
-                E-mail : <a href={mailto()}>{EMAIL}</a>
+                E-mail : <a href={mailto()}>{EMAIL}</a>
               </li>
             </ul>
-            <h2>Hébergeur</h2>
+          </div>
+        </div>
+        <div className="legal__sec">
+          <h2>Hébergeur</h2>
+          <div>
             <p>
-              {S.host.name}, {S.host.address}, {S.host.country}. Téléphone : {S.host.phone}. Contact :{" "}
+              {S.host.name}, {S.host.address}, {S.host.country}. Téléphone : {S.host.phone}. Contact :{" "}
               <a href={S.host.contact}>{S.host.contact.replace("https://", "")}</a>.
             </p>
-            <h2>Propriété intellectuelle</h2>
+          </div>
+        </div>
+        <div className="legal__sec">
+          <h2>Propriété intellectuelle</h2>
+          <div>
             <p>
               L&apos;ensemble des contenus présents sur ce site (textes, code, images, structure) est protégé par le
               droit d&apos;auteur. Toute reproduction, même partielle, est soumise à autorisation préalable, sous réserve des exceptions prévues par la loi, dont la courte citation (article L122-5 du Code de la propriété intellectuelle).
             </p>
-            <h2 id="confidentialite">Données personnelles</h2>
+          </div>
+        </div>
+        <div className="legal__sec">
+          <h2 id="confidentialite">Données personnelles</h2>
+          <div>
             <p>
               Le responsable du traitement est {S.person.name}, éditeur du site. Ce site n&apos;a ni compte ni
-              formulaire : les seules données que vous me transmettez vous-même sont celles de vos courriels et de vos messages LinkedIn ; les données
+              formulaire : les seules données que vous me transmettez vous-même sont celles de vos courriels et de vos messages LinkedIn ; les données
               techniques des visites sont traitées par mon hébergeur, comme expliqué ci-dessous. Ce site
-              ne dépose aucun cookie de mesure d&apos;audience ni de publicité ; seul le contrôle anti-robot de
+              ne dépose aucun cookie de mesure d&apos;audience ni de publicité ; seul le contrôle anti-robot de
               l&apos;hébergeur peut poser un cookie technique, nécessaire à la sécurité du site.
             </p>
             <h3>Mesure d&apos;audience</h3>
             <p>
               Les visites sont comptées par {S.analytics.tool}, sans cookie. Un visiteur est reconnu par une empreinte
               calculée à partir de la requête, et la session est effacée après {S.analytics.session_hours} heures.
-              Seules des statistiques agrégées en ressortent : {S.analytics.data} ; je peux les consulter sur {S.analytics.stats_window}, et {S.host.name} peut les garder plus longtemps. Ce comptage repose sur mon intérêt
+              Seules des statistiques agrégées en ressortent : {S.analytics.data} ; je peux les consulter sur {S.analytics.stats_window}, et {S.host.name} peut les garder plus longtemps. Ce comptage repose sur mon intérêt
               légitime à savoir quelles pages sont lues.
             </p>
             <h3>Hébergement</h3>
@@ -71,7 +82,7 @@ export default function MentionsLegales() {
               Pour vous servir les pages et protéger le site contre les robots, mon hébergeur {S.host.name} traite
               l&apos;adresse IP et les informations techniques de chaque requête. Les journaux d&apos;exécution que je peux consulter sont
               conservés {S.hosting.log_retention}, et le tableau de bord de sécurité de {S.host.name} me montre, par défaut, le trafic sur{" "}
-              {S.hosting.firewall_view} par adresse IP ; {S.host.name} garde aussi, pour son propre compte, des données
+              {S.hosting.firewall_view} par adresse IP ; {S.host.name} garde aussi, pour son propre compte, des données
               d&apos;usage et de sécurité selon sa <a href={S.privacy.host_privacy_url}>politique de confidentialité</a>.
               Ce traitement repose sur mon intérêt légitime à faire fonctionner le site et à le sécuriser.
             </p>
@@ -79,7 +90,7 @@ export default function MentionsLegales() {
             <p>
               Si vous m&apos;écrivez par e-mail, votre adresse e-mail et votre message sont reçus dans ma messagerie{" "}
               {S.privacy.email_tool}. Je les utilise pour vous répondre et, si nous travaillons ensemble, pour notre
-              mission : c&apos;est nécessaire au devis ou au contrat que vous demandez, ou, à défaut, à mon intérêt
+              mission : c&apos;est nécessaire au devis ou au contrat que vous demandez, ou, à défaut, à mon intérêt
               légitime à vous répondre. Je les garde {S.privacy.email_retention}, plus longtemps seulement quand la
               loi l&apos;exige (factures, par exemple). Si vous m&apos;écrivez sur LinkedIn, votre message reste sur LinkedIn,
               qui le traite selon sa propre <a href={S.privacy.linkedin_privacy_url}>politique de confidentialité</a> ;
@@ -110,9 +121,8 @@ export default function MentionsLegales() {
               <a href={S.privacy.authority_url}>{S.privacy.authority}</a>.
             </p>
           </div>
-        </section>
-      </main>
-      <Footer links={[{ href: "/", label: "Accueil" }]} />
-    </>
+        </div>
+      </div>
+    </Page>
   );
 }
