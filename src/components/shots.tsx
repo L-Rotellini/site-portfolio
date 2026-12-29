@@ -39,5 +39,5 @@ const FILES: Partial<Record<ShotName, string>> = {
 
 export function Screen({ name, sizes, priority = false }: { name: ShotName; sizes: string; priority?: boolean}) {
   const [width, height, alt] = SHOTS[name];
-  return <Image src={FILES[name] ?? `/ia/${name}.jpg`} alt={alt} width={width} height={height} sizes={sizes} priority={priority} />;
+  return <Image src={FILES[name] ?? `/ia/${name}.jpg`} alt={alt} width={width} height={height} sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} />;
 }

@@ -92,19 +92,24 @@ export default function MentionsLegales() {
               {S.privacy.email_tool}. Je les utilise pour vous répondre et, si nous travaillons ensemble, pour notre
               mission : c&apos;est nécessaire au devis ou au contrat que vous demandez, ou, à défaut, à mon intérêt
               légitime à vous répondre. Je les garde {S.privacy.email_retention}, plus longtemps seulement quand la
-              loi l&apos;exige (factures, par exemple). Si vous m&apos;écrivez sur LinkedIn, votre message reste sur LinkedIn,
+              loi l&apos;exige (factures, par exemple). Si vous m&apos;écrivez sur LinkedIn, je reçois votre message sur LinkedIn,
               qui le traite selon sa propre <a href={S.privacy.linkedin_privacy_url}>politique de confidentialité</a> ;
-              je l&apos;utilise pour les mêmes finalités, sans en garder de copie ailleurs, et je supprime la conversation de ma
-              messagerie LinkedIn {S.privacy.email_retention} ; elle reste dans la vôtre jusqu&apos;à ce que vous la supprimiez.
+              je l&apos;utilise pour les mêmes finalités, et je supprime la conversation de ma
+              messagerie LinkedIn {S.privacy.email_retention} ; elle reste dans la vôtre jusqu&apos;à ce que vous la supprimiez. Je lis et rédige mes messages avec {S.privacy.assistant}, l&apos;assistant d&apos;{S.privacy.assistant_provider}.
             </p>
             <h3>Destinataires et transferts</h3>
             <p>
               Aucune donnée n&apos;est vendue ni cédée. En dehors de LinkedIn, vos données ne sont confiées qu&apos;à {S.host.name}, pour
-              l&apos;hébergement et la mesure d&apos;audience, avec ses propres sous-traitants, et à {S.privacy.email_provider}, qui
-              fournit ma messagerie {S.privacy.email_tool} selon sa propre politique de confidentialité et peut les transférer à Google LLC.{" "}
+              l&apos;hébergement et la mesure d&apos;audience, avec ses propres sous-traitants, à {S.privacy.email_provider}, qui
+              fournit ma messagerie {S.privacy.email_tool} selon sa propre politique de confidentialité et peut les transférer à Google LLC, et à {S.privacy.assistant_provider}, pour vos messages.{" "}
               {S.host.name} et Google LLC sont établies aux {S.host.country} et
               certifiées au {S.privacy.transfer_framework}, qui fait l&apos;objet d&apos;une{" "}
-              {S.privacy.transfer_adequacy}.
+              {S.privacy.transfer_adequacy}. {S.privacy.assistant_provider} traite vos messages comme responsable du
+              traitement distinct, selon <a href={S.privacy.assistant_privacy_url}>sa politique de confidentialité</a> et{" "}
+              <a href={S.privacy.assistant_non_user_url}>sa politique pour les personnes qui n&apos;utilisent pas {S.privacy.assistant}</a>,
+              notamment aux {S.host.country}, en s&apos;appuyant sur les clauses contractuelles types de la Commission européenne. Sur mon
+              compte, le réglage qui lui permettrait d&apos;entraîner ses modèles sur mes conversations est désactivé
+              ({S.privacy.assistant_provider} garde des exceptions, notamment pour les contenus signalés, décrites dans sa politique).
             </p>
             <h3>Vos droits</h3>
             <p>
@@ -115,8 +120,7 @@ export default function MentionsLegales() {
               aussi bloquer son script dans votre navigateur.
             </p>
             <p>
-              Vous pouvez demander l&apos;accès à vos données, leur rectification, leur effacement, la limitation de leur
-              traitement ou leur portabilité, en écrivant à{" "}
+              Vous pouvez demander l&apos;accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité, et définir des directives sur leur sort après votre décès, en écrivant à{" "}
               <a href={mailto()}>{EMAIL}</a>. Vous pouvez aussi adresser une réclamation à la{" "}
               <a href={S.privacy.authority_url}>{S.privacy.authority}</a>.
             </p>

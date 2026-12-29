@@ -152,7 +152,7 @@ export default async function Ceder() {
             media={
               <>
                 <Frame name="decathlon-calmes" sizes="(max-width: 760px) 76vw, 38vw" priority />
-                <Frame name="decathlon-calmes-telephone" sizes="(max-width: 760px) 34vw, 16vw" priority />
+                <Frame name="decathlon-calmes-telephone" sizes="(max-width: 760px) 34vw, 16vw" />
               </>
             }
           >
@@ -200,7 +200,7 @@ export default async function Ceder() {
             kind="t3"
             media={<Frame name="lpj" sizes="(max-width: 760px) 92vw, 31vw" />}
           >
-            L&apos;autre site WordPress du même propriétaire, avec le même suivi.
+            L&apos;autre site WordPress du même propriétaire, que j&apos;entretiens aussi.
           </Shown>
         </div>
       </section>
@@ -233,14 +233,14 @@ export default async function Ceder() {
           [
             "Un an après, on fait le compte",
             <div key="compte">
-              <p>Le solde est calculé sur les clients qui sont encore là.</p>
+              <p>Le solde est calculé sur les clients qui sont encore là. L&apos;accord dit d&apos;avance quels départs ne le réduisent pas.</p>
               <strong>Second versement</strong>
             </div>,
           ],
         ]}
       >
         <p className="note">
-          Par exemple&nbsp;: dix clients disent oui, puis l&apos;un d&apos;eux part dans l&apos;année. Le premier versement
+          Par exemple&nbsp;: dix clients disent oui, puis l&apos;un d&apos;eux part dans l&apos;année et ce départ compte. Le premier versement
           est calculé sur dix clients, le second sur neuf.
         </p>
       </Rows>
