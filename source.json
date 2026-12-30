@@ -141,36 +141,24 @@
     "tool": "Vercel Web Analytics",
     "session_hours": 24,
     "source": "https://vercel.com/docs/analytics/privacy-policy",
-    "data": "la page vue, le site d'où vous venez, le pays, la région et la ville, le type d'appareil, le système et le navigateur",
-    "stats_window": "un mois",
-    "stats_window_source": "https://vercel.com/docs/analytics/limits-and-pricing (Hobby : Reporting Window 1 Month, durée garantie de conservation et de consultation ; Vercel peut garder les données plus longtemps)"
+    "data": "la page vue, le site d'où vous venez, le pays, la région et la ville, le type d'appareil, le système et le navigateur"
   },
   "hosting": {
     "plan": "Hobby",
     "log_retention": "une heure",
-    "firewall_view": "les dernières 24 heures",
-    "firewall_view_source": "https://vercel.com/docs/vercel-firewall/firewall-observability (« The default time period for the traffic view is the past day »)",
     "log_retention_source": "https://vercel.com/docs/plans/hobby (journaux d'exécution : 1 heure en Hobby)",
     "plan_decision": "Louis : antwork.fr et ce site restent sur le plan Hobby du compte de Louis, passage au plan Pro si Vercel le demande (fiche Branding — Antwork)",
     "log_retention_note": "durée des journaux d'exécution consultables par le client en Hobby ; Vercel garde en outre des données d'usage pour son propre compte (DPA §2.11 et §4.b)"
   },
   "privacy": {
-    "email_tool": "Gmail (Google)",
     "email_retention": "trois ans après notre dernier échange",
     "email_retention_decision": "Claude, sur délégation, 12/12/2026 : durée recommandée par la CNIL pour les contacts commerciaux (référentiel gestion commerciale), allongée des durées légales pour les pièces d'une mission (factures : dix ans)",
     "transfer_framework": "Data Privacy Framework UE-États-Unis",
     "transfer_source": "https://vercel.com/kb/guide/is-vercel-certified-under-dpf ; Google LLC, liste du Data Privacy Framework (dataprivacyframework.gov)",
     "authority": "CNIL",
     "authority_url": "https://www.cnil.fr/fr/plaintes",
-    "email_provider": "Google Ireland Limited",
-    "transfer_adequacy": "décision d'adéquation de la Commission européenne du 10 juillet 2023",
     "host_privacy_url": "https://vercel.com/legal/privacy-notice",
-    "linkedin_privacy_url": "https://www.linkedin.com/legal/privacy-policy",
-    "assistant": "Claude",
-    "assistant_provider": "Anthropic",
-    "assistant_privacy_url": "https://www.anthropic.com/legal/privacy",
-    "assistant_non_user_url": "https://www.anthropic.com/legal/non-user-privacy-policy",
-    "assistant_source": "même déclaration que antwork.fr/confidentialite"
+    "linkedin_privacy_url": "https://www.linkedin.com/legal/privacy-policy"
   },
   "promises": [
     {
